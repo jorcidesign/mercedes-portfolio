@@ -11,6 +11,7 @@
    --dur-fast: 200ms;
    /* micro-interacciones (hover simple)    */
    --dur-base: 400ms;
+   --dur-normal: var(--dur-base);
    /* transiciones estándar                 */
    --dur-slow: 700ms;
    /* entradas de elementos                 */

@@ -67,3 +67,16 @@
         margin-top: 15vh;
     }
 }
+
+/* Móvil: una sola columna en orden 1…8 */
+@media (max-width: 47.99em) {
+    .o-work-gallery__col {
+        display: contents;
+    }
+}
+
+@media (min-width: 48em) and (max-width: 63.99em) {
+    .o-work-gallery {
+        padding-inline: var(--gutter-tablet);
+    }
+}

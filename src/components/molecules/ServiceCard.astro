@@ -7,10 +7,11 @@ import type { ServiceEntry } from '@utils/content';
 interface Props {
   service: ServiceEntry;
   index: number;
-  eager?: boolean;
+  /** LCP card. */
+  priority?: boolean;
 }
 
-const { service, index, eager = false } = Astro.props;
+const { service, index, priority = false } = Astro.props;
 const { id, title, description, features, price, imageUrl, imageAlt } = service.data;
 const formattedIndex = String(index + 1).padStart(2, '0');
 ---
@@ -40,7 +41,7 @@ const formattedIndex = String(index + 1).padStart(2, '0');
 
     <div class="m-service-card__right">
       <div class="m-service-card__img-wrapper">
-        <ResponsiveImage src={imageUrl} alt={imageAlt} eager={eager} aspectRatio="4 / 3" sizes="(min-width: 64em) 45vw, 100vw" />
+        <ResponsiveImage src={imageUrl} alt={imageAlt} priority={priority} crop="4 / 3" sizes="(min-width:90em) 440px, (min-width:64em) 32vw, calc(100vw - 30px)" />
       </div>
     </div>
   </div>

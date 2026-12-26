@@ -11,6 +11,7 @@ import { jsonLd, siteOrigin } from '@utils/jsonld';
 const [about, socials] = await Promise.all([getEntry('about', 'about'), getSocials()]);
 const sections = about?.data.sections ?? [];
 const origin = siteOrigin(Astro.site);
+const year = new Date().getFullYear();
 const title = 'Sobre mí | Mercedes Astorima';
 const description =
   'Conoce a Mercedes Astorima: más de 15 años de trayectoria en maquillaje profesional y estilismo, de los teatros de Lima a tus mejores ocasiones.';
@@ -48,7 +49,7 @@ const structuredData = jsonLd({
           <ParallaxTitle text="ARTIST" tag="span" font="serif" speed={0.04} align="right" class="p-about__title p-about__title--left" />
         </h1>
       </div>
-      <span class="p-about__hero-index" aria-hidden="true">Lima — Perú — 2026</span>
+      <span class="p-about__hero-index" aria-hidden="true">Lima — Perú — {year}</span>
     </header>
 
     <div class="p-about__content">
@@ -62,11 +63,9 @@ const structuredData = jsonLd({
                   <ResponsiveImage
                     src={section.imageUrl}
                     alt={section.imageAlt}
-                    aspectRatio={section.orientation === 'landscape' ? '4 / 3' : '3 / 4'}
-                    parallax="vertical"
                     eager={index === 0}
                     objectPosition="center top"
-                    sizes="(min-width: 64em) 50vw, 100vw"
+                    sizes={section.orientation === 'landscape' ? '(min-width:64em) 55vw, 100vw' : '(min-width:64em) 40vw, 100vw'}
                   />
                 </div>
               </div>

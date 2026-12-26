@@ -112,3 +112,9 @@
         text-align: right;
     }
 }
+
+@media (min-width: 48.01em) and (max-width: 63.99em) {
+    .p-work__hero-container {
+        padding: 0 var(--gutter-tablet);
+    }
+}

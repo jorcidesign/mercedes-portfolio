@@ -5,7 +5,7 @@
 /* 1. CAPA EXTERIOR: Límites visuales */
 .o-hero-main {
     /* Usamos el token de Viewport dinámico (100dvh) para evitar bugs en Safari iOS */
-    height: var(--vh, 100vh);
+    min-height: 100svh;
     width: 100%;
     background-color: var(--c-white);
     color: var(--c-black);
@@ -96,5 +96,13 @@
 
     .o-hero-main__title-bottom {
         margin-left: 10vw;
+    }
+}
+
+/* Móvil: los títulos no parten línea, así que escalan con el ancho */
+@media (max-width: 47.99em) {
+    .o-hero-main__title-top,
+    .o-hero-main__title-bottom {
+        font-size: min(var(--text-hero), 14vw);
     }
 }

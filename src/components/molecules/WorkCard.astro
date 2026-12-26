@@ -20,7 +20,7 @@ const layoutClass = layout === 'image-right' ? 'm-work-card--right' : 'm-work-ca
   <article class={`m-work-card ${layoutClass}`} id={`work-card-${id}`}>
     <div class="m-work-card__media" id={`work-card-media-${id}`}>
       <a href={href} class="m-work-card__media-link" tabindex="-1" aria-hidden="true">
-        <ResponsiveImage src={imageUrl} alt={imageAlt} eager={eager} hoverZoom parallax="vertical" sizes="(min-width: 64em) 45vw, 100vw" />
+        <ResponsiveImage src={imageUrl} alt={imageAlt} eager={eager} hoverZoom crop="4 / 5" sizes="(min-width:90em) 590px, (min-width:64em) calc(50vw - 130px), (min-width:48em) calc(50vw - 65px), calc(100vw - 30px)" />
       </a>
     </div>
 

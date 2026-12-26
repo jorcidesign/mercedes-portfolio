@@ -5,6 +5,7 @@ import WorkCredits from '@components/molecules/WorkCredits.astro';
 import NextWork from '@components/molecules/NextWork.astro';
 import HeroWorkDetail from '@components/organisms/HeroWorkDetail.astro';
 import type { WorkEntry } from '@utils/content';
+import { getImageSize } from '@utils/imageSize';
 
 interface Props {
   work: WorkEntry;
@@ -24,6 +25,15 @@ gallery.forEach((src, i) => {
 });
 if (credits.length > 0 || nextWork) slots.push({ type: 'credits' });
 if (nextWork) slots.push({ type: 'next-work' });
+
+// Natural ratio per image slot: drives both the CSS height cap and `sizes`.
+const ratios = await Promise.all(
+  slots.map(async (slot) => {
+    if (slot.type !== 'image') return undefined;
+    const { width, height } = await getImageSize(slot.src);
+    return Number((width / height).toFixed(4));
+  }),
+);
 ---
 
 <c-work-gallery-scroll data-next-slug={nextWork?.slug}>
@@ -40,9 +50,15 @@ if (nextWork) slots.push({ type: 'next-work' });
                   class:list={['o-gallery-track__item', slot.type === 'image' && `o-gallery-track__item--${slot.size}`]}
                   id={`gallery-slot-${i}`}
                   data-ghost-target={i === 0 ? '' : undefined}
+                  style={slot.type === 'image' ? `--ratio: ${ratios[i]}` : undefined}
                 >
                   {slot.type === 'image' && (
-                    <ResponsiveImage src={slot.src} alt={slot.alt} eager={i === 0} sizes="(min-width: 48em) 60vh, 75vw" />
+                    <ResponsiveImage
+                      src={slot.src}
+                      alt={slot.alt}
+                      eager={i < 3}
+                      sizes={`calc(${slot.size === 'small' ? 55 : 85}vh * ${ratios[i]})`}
+                    />
                   )}
                   {slot.type === 'credits' && <WorkCredits credits={credits} />}
                   {slot.type === 'next-work' && <NextWork nextWork={nextWork} />}

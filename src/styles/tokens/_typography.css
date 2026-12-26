@@ -9,6 +9,12 @@
     --font-display: 'Cormorant Garamond', serif;
     /* títulos hero  */
     --font-sans: 'Poppins', sans-serif;
+    /* alias usados por componentes */
+    --font-serif: var(--font-display);
+    --font-primary: var(--font-sans);
+    --font-mono: ui-monospace, 'Courier New', monospace;
+    --text-base: var(--text-body);
+    --text-5xl: var(--text-display);
     /* UI, nav, body */
 
     /* ── Pesos ───────────────────────────────────────────────── */

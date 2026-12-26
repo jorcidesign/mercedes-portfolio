@@ -224,20 +224,7 @@
     display: block;
 }
 
-/* Portrait: 3/4 editorial clásico */
-.p-about__img-wrapper--portrait {
-    aspect-ratio: var(--ar-portrait, 3 / 4);
-}
-
-/* Landscape: 4/3 natural — sin altura fija que distorsione */
-.p-about__img-wrapper--landscape {
-    aspect-ratio: 4 / 3;
-}
-
-.p-about__img-wrapper img,
-.p-about__img-wrapper .a-image-reveal,
-.p-about__img-wrapper .a-image-reveal__frame,
-.p-about__img-wrapper .a-image-reveal__img {
+.p-about__img-wrapper img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -369,14 +356,6 @@
         top: -1.5rem;
     }
 
-    /* Portrait en móvil: más alta que landscape */
-    .p-about__img-wrapper--portrait {
-        aspect-ratio: 3 / 4;
-    }
-
-    .p-about__img-wrapper--landscape {
-        aspect-ratio: 4 / 3;
-    }
 }
 
 /* ============================================================

@@ -16,10 +16,10 @@ const right = works.filter((_, index) => index % 2 === 1);
   <div class="o-work-gallery__wrapper">
     <div class="o-work-gallery__columns">
       <div class="o-work-gallery__col o-work-gallery__col--left">
-        {left.map((work, i) => <div class="o-work-gallery__item"><WorkGalleryCard work={work} eager={i === 0} /></div>)}
+        {left.map((work, i) => <div class="o-work-gallery__item" style={`order: ${i * 2 + 1}`}><WorkGalleryCard work={work} priority={i === 0} /></div>)}
       </div>
       <div class="o-work-gallery__col o-work-gallery__col--right">
-        {right.map((work) => <div class="o-work-gallery__item"><WorkGalleryCard work={work} /></div>)}
+        {right.map((work, i) => <div class="o-work-gallery__item" style={`order: ${i * 2 + 2}`}><WorkGalleryCard work={work} /></div>)}
       </div>
     </div>
   </div>

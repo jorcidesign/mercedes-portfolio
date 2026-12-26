@@ -4,6 +4,8 @@ const FRAME_SELECTOR = '.a-image-reveal__frame';
 const DURATION_MS = 800;
 const EASING = 'cubic-bezier(0.76, 0, 0.24, 1)';
 const CAPTURE_TIMEOUT_MS = 8000;
+const DECODE_TIMEOUT_MS = 400;
+const DISSOLVE_MS = 200;
 
 type GhostState = 'idle' | 'captured' | 'flying';
 
@@ -112,6 +114,7 @@ export class GhostManager {
     targetFrame.style.visibility = 'hidden';
 
     try {
+      await Promise.race([targetImg.decode().catch(() => undefined), this.wait(DECODE_TIMEOUT_MS)]);
       await this.nextFrames(2);
       const frameRect = targetFrame.getBoundingClientRect();
       const imgRect = targetImg.getBoundingClientRect();
@@ -138,9 +141,13 @@ export class GhostManager {
         objectPosition: imgStyle.objectPosition,
       });
 
-      await new Promise<void>((resolve) => {
-        this.timers.push(window.setTimeout(resolve, DURATION_MS));
-      });
+      await this.wait(DURATION_MS);
+
+      // Reveal the real image underneath and dissolve the ghost over it.
+      targetFrame.style.visibility = 'visible';
+      ghostFrame.style.transition = `opacity ${DISSOLVE_MS}ms ease`;
+      ghostFrame.style.opacity = '0';
+      await this.wait(DISSOLVE_MS);
     } finally {
       targetFrame.style.visibility = 'visible';
       this.cleanup();
@@ -156,6 +163,12 @@ export class GhostManager {
     this.ghostImg = null;
     this.sourceFrame = null;
     this.state = 'idle';
+  }
+
+  private wait(ms: number): Promise<void> {
+    return new Promise((resolve) => {
+      this.timers.push(window.setTimeout(resolve, ms));
+    });
   }
 
   private nextFrames(count: number): Promise<void> {

@@ -36,7 +36,7 @@
 /* Título de la obra */
 .m-work-gallery-card__title {
     font-family: var(--font-display);
-    font-size: var(--text-2xl);
+    font-size: var(--text-h3);
     /* Tamaño moderado para la grilla */
     font-weight: var(--fw-regular);
     text-transform: uppercase;

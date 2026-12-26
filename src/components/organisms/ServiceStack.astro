@@ -13,7 +13,7 @@ const { services } = Astro.props;
 <c-service-stack>
   <section class="o-service-stack">
     <div class="o-service-stack__wrapper">
-      {services.map((service, index) => <ServiceCard service={service} index={index} eager={index === 0} />)}
+      {services.map((service, index) => <ServiceCard service={service} index={index} priority={index === 0} />)}
     </div>
   </section>
 </c-service-stack>

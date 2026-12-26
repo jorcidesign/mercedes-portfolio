@@ -98,7 +98,7 @@ c-image[data-parallax="none"] .a-image-reveal__img {
 }
 
 .a-image-reveal--hover[data-parallax="none"]:hover .a-image-reveal__img {
-    transform: scale(1.05);
+    transform: scale(1.03);
 }
 
 @media (prefers-reduced-motion: reduce) {

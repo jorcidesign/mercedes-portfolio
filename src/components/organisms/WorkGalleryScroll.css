@@ -18,7 +18,7 @@
     top: 0;
     left: 0;
     width: 100vw;
-    height: 100vh;
+    height: 100svh;
     overflow: hidden;
     background-color: var(--c-white, #ffffff);
     z-index: 1;
@@ -31,7 +31,7 @@
     top: 0;
     right: 0;
     width: var(--anillo-width);
-    height: 100vh;
+    height: 100svh;
     z-index: 4;
     pointer-events: none;
     /* Para no bloquear clics en las fotos */
@@ -52,7 +52,7 @@
     left: 0;
     /* La matemática perfecta: El Hero ocupa todo MENOS el anillo */
     width: calc(100vw - var(--anillo-width));
-    height: 100vh;
+    height: 100svh;
     /* background-color: var(--c-white, #ffffff); */
     z-index: 10;
     will-change: transform;
@@ -66,7 +66,7 @@
     position: absolute;
     top: 0;
     left: 0;
-    height: 100vh;
+    height: 100svh;
     z-index: 5;
     will-change: transform;
 }
@@ -75,7 +75,7 @@
     position: relative;
     display: inline-flex;
     align-items: center;
-    height: 100vh;
+    height: 100svh;
     gap: 12vw;
     /* El margin-left ya se setea inline desde GalleryTrack.ts (calc(100vw - anilloWidth)) */
 }
@@ -90,11 +90,11 @@
 /* Solo definimos la altura. El ancho será automático sin deformarse */
 .o-gallery-track__item--main,
 .o-gallery-track__item--regular {
-    height: 85vh;
+    height: 85svh;
 }
 
 .o-gallery-track__item--small {
-    height: 55vh;
+    height: 55svh;
 }
 
 .o-gallery-track__item--main .a-image-reveal,
@@ -124,19 +124,18 @@
    MÓVIL
    ============================================ */
 @media (max-width: 48em) {
-
-    /* El --anillo-width se maneja desde JS, pero ajustamos los altos/gaps */
     .o-gallery-track__files {
         gap: 8vw;
     }
 
+    /* Nunca más ancho que el hueco libre junto al anillo: sin recortes */
     .o-gallery-track__item--main,
     .o-gallery-track__item--regular {
-        height: 75dvh;
+        height: min(75svh, calc((100vw - var(--anillo-width) - 24px) / var(--ratio)));
     }
 
     .o-gallery-track__item--small {
-        height: 55dvh;
+        height: min(55svh, calc((100vw - var(--anillo-width) - 24px) / var(--ratio)));
     }
 }
 /* ── Anillo: ancho responsivo sin JS ── */

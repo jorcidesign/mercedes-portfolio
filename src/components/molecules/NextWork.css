@@ -7,7 +7,7 @@
     /* 🔥 ADIÓS A LOS 100vw. Que la molécula mida solo lo que miden sus hijos */
     width: max-content;
 
-    height: 100vh;
+    height: 100svh;
     background-color: var(--c-white, #ffffff);
     text-decoration: none;
     color: var(--c-black, #000000);
@@ -24,7 +24,7 @@
        En lugar de medir toda la pantalla, le damos un ancho fijo/fluido 
        que envuelva cómodamente al texto rotado (unos 250px - 350px). */
     width: clamp(200px, 20vw, 350px);
-    height: 100vh;
+    height: 100svh;
     flex-shrink: 0;
 
     position: relative;
@@ -46,7 +46,7 @@
     text-align: center;
     white-space: nowrap;
 
-    transition: color var(--dur-normal) ease;
+    transition: color var(--dur-base) ease;
 }
 
 .m-next-work__title {
@@ -68,10 +68,10 @@
 .m-next-work__image-area {
     flex-shrink: 0;
     width: var(--anillo-width, 100px);
-    height: 100vh;
+    height: 100svh;
     display: flex;
     align-items: center;
-    /* ESTO centra tus 85vh verticalmente */
+    /* ESTO centra tus 85svh verticalmente */
     overflow: hidden;
 }
 
@@ -79,15 +79,21 @@
 .m-next-work__image-area .a-image-reveal,
 .m-next-work__image-area .a-image-reveal__frame,
 .m-next-work__image-area .a-image-reveal__parallax {
-    height: 85vh !important;
+    height: 85svh !important;
     width: max-content !important;
     margin: 0 !important;
     padding: 0 !important;
 }
 
+/* El marco deriva su ancho de la altura y del aspect-ratio (hijos fuera de flujo) */
+.m-next-work__image-area .a-image-reveal__frame,
+.m-next-work__image-area .a-image-reveal__parallax {
+    width: auto !important;
+}
+
 .m-next-work__image-area .a-image-reveal__img {
     height: 100% !important;
-    width: auto !important;
+    width: 100% !important;
     object-fit: contain !important;
     object-position: left center !important;
     display: block !important;
@@ -112,14 +118,14 @@
     /* dvh = Dynamic Viewport Height — respeta la barra del navegador en iOS Safari.
        Esto evita que los elementos posicionados con bottom: X escapen del viewport. */
     .m-next-work {
-        height: 100dvh;
+        height: 100svh;
     }
 
     .m-next-work__text-area {
         /* Cambiamos a flex column para que el label y el título
            se distribuyan con justify-content en lugar de absolute.
            Así el título nunca puede quedar fuera de pantalla. */
-        height: 100dvh;
+        height: 100svh;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -147,12 +153,12 @@
     }
 
     .m-next-work__image-area {
-        height: 100dvh;
+        height: 100svh;
     }
 
-    /* Hacemos match con el tamaño de la foto principal del tren (75vh) */
+    /* Hacemos match con el tamaño de la foto principal del tren (75svh) */
     .m-next-work__image-area .a-image-reveal,
     .m-next-work__image-area .a-image-reveal__frame {
-        height: 75dvh !important;
+        height: 75svh !important;
     }
 }
