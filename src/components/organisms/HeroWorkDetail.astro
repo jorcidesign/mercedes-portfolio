@@ -12,28 +12,36 @@ const { title, category, description, date } = work.data;
 const words = title.split(' ');
 const topText = words[0] ?? title;
 const bottomText = words.slice(1).join(' ');
+
+// Width of each line in `em`, so CSS can cap the font size to the container (no clipping).
+const longestWord = Math.max(0, ...bottomText.split(' ').map((word) => word.length));
+const topFit = Math.max(1, topText.length * 0.74).toFixed(2);
+const bottomFit = Math.max(1, longestWord * 0.62).toFixed(2);
 ---
 
 <section class="o-hero-work-detail">
   <div class="o-hero-work-detail__inner">
-    <h1 class="o-hero-work-detail__titles u-heading">
-      <span class="o-hero-work-detail__mask">
-        <span class="o-hero-work-detail__reveal o-hero-work-detail__reveal--line-1">
-          <ParallaxTitle text={topText} tag="span" font="sans" speed={0.15} align="center" class="o-hero-work-detail__title" />
-        </span>
-      </span>
-      {bottomText && (
-        <span class="o-hero-work-detail__mask">
-          <span class="o-hero-work-detail__reveal o-hero-work-detail__reveal--line-2">
-            <ParallaxTitle text={bottomText} tag="span" font="serif" fontStyle="italic" speed={0.05} align="center" class="o-hero-work-detail__title o-hero-work-detail__title--bottom" />
+    <div class="o-hero-work-detail__heading">
+      <h1 class="o-hero-work-detail__titles u-heading">
+        <span class="o-hero-work-detail__mask" style={`--fit: ${topFit}`}>
+          <span class="o-hero-work-detail__reveal o-hero-work-detail__reveal--line-1">
+            <ParallaxTitle text={topText} tag="span" font="sans" speed={0.15} align="center" class="o-hero-work-detail__title" />
           </span>
         </span>
-      )}
-    </h1>
+        {bottomText && ' '}
+        {bottomText && (
+          <span class="o-hero-work-detail__mask" style={`--fit: ${bottomFit}`}>
+            <span class="o-hero-work-detail__reveal o-hero-work-detail__reveal--line-2">
+              <ParallaxTitle text={bottomText} tag="span" font="serif" fontStyle="italic" speed={0.05} align="center" class="o-hero-work-detail__title o-hero-work-detail__title--bottom" />
+            </span>
+          </span>
+        )}
+      </h1>
 
-    <span class="o-hero-work-detail__category o-hero-work-detail__reveal o-hero-work-detail__reveal--meta">
-      {category} · <time datetime={date}>{formatWorkDate(date)}</time>
-    </span>
+      <span class="o-hero-work-detail__category o-hero-work-detail__reveal o-hero-work-detail__reveal--meta">
+        {category} · <time datetime={date}>{formatWorkDate(date)}</time>
+      </span>
+    </div>
 
     <p class="o-hero-work-detail__description o-hero-work-detail__reveal o-hero-work-detail__reveal--desc">
       {description}

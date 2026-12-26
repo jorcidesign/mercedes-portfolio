@@ -31,61 +31,53 @@
 }
 
 /* ── Títulos con máscara de entrada separada de ParallaxTitle ── */
+.o-hero-work-detail__heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+    width: 100%;
+    container-type: inline-size;
+}
+
 .o-hero-work-detail__titles {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0;
     width: 100%;
+    margin: 0;
 }
 
 .o-hero-work-detail__mask {
     display: block;
     overflow: hidden;
     padding-block: 0.06em;
-    max-width: 100%;
+    width: 100%;
 }
 
-.o-hero-work-detail__title {
-    font-size: clamp(2rem, 11vw, 3.5rem);
+/* `--fit` = ancho estimado de la línea en em (calculado en build) */
+.o-hero-work-detail__title.a-parallax-title {
+    font-size: min(var(--text-hero), calc(100cqi / var(--fit)));
     line-height: 0.94;
-    letter-spacing: clamp(-0.02em, -0.01em, 0em);
+    letter-spacing: -0.01em;
     text-transform: uppercase;
+    white-space: normal;
+    overflow-wrap: anywhere;
     margin: 0;
 }
 
-.o-hero-work-detail__title--bottom {
-    font-size: clamp(2.1rem, 9.5vw, 4.4rem);
-    white-space: normal;
-}
-
-@media (min-width: 480px) {
-    .o-hero-work-detail__title {
-        font-size: clamp(3.2rem, 8.5vw, 5.5rem);
-    }
-
-    .o-hero-work-detail__title--bottom {
-        font-size: clamp(3.4rem, 8.5vw, 5.8rem);
+/* Desktop bajo: limitar por alto para que las líneas partidas quepan */
+@media (max-height: 56em) and (min-width: 64.01em), (max-height: 56em) and (min-width: 48.01em) and (pointer: fine) {
+    .o-hero-work-detail__title.a-parallax-title {
+        font-size: min(var(--text-hero), calc(100cqi / var(--fit)), 16svh);
     }
 }
 
-@media (min-width: 768px) {
-    .o-hero-work-detail__title {
-        font-size: clamp(4.8rem, 7.6vw, 8.5rem);
-    }
-
-    .o-hero-work-detail__title--bottom {
-        font-size: clamp(4.6rem, 7vw, 8rem);
-    }
-}
-
-@media (min-width: 1024px) {
-    .o-hero-work-detail__title {
-        font-size: clamp(5.5rem, 7.8vw, 9.5rem);
-    }
-
-    .o-hero-work-detail__title--bottom {
-        font-size: clamp(5.2rem, 7.2vw, 8.8rem);
+/* Detalle móvil: sin parallax de título, para que la máscara no recorte */
+@media (max-width: 48em), (pointer: coarse) and (max-width: 64em) {
+    .o-hero-work-detail__title .a-parallax-title__inner {
+        transform: none !important;
     }
 }
 
