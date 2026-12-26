@@ -1,0 +1,95 @@
+/* ============================================================
+   ÁTOMO — WHATSAPP FAB (editorial oscuro + filete dorado)
+   ============================================================ */
+
+c-whatsapp-fab {
+    display: contents;
+}
+
+.a-whatsapp-fab {
+    position: fixed;
+    right: 1.25rem;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    /* Sobre el contenido, bajo el NavDrawer (95) y el cursor */
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background-color: var(--c-bg-raised);
+    border: 1px solid rgba(201, 168, 124, 0.55);
+    color: var(--c-white);
+    box-shadow: var(--shadow-md);
+    transition: transform var(--dur-base) cubic-bezier(0.16, 1, 0.3, 1),
+        border-color var(--dur-fast) ease,
+        opacity var(--dur-base) ease,
+        visibility var(--dur-base) ease;
+}
+
+/* El reset atenúa los enlaces en hover: aquí no */
+.a-whatsapp-fab:hover,
+.a-whatsapp-fab:focus {
+    opacity: 1;
+}
+
+.a-whatsapp-fab:hover {
+    border-color: var(--c-accent);
+    transform: scale(1.05);
+}
+
+.a-whatsapp-fab:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+}
+
+.a-whatsapp-fab__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.a-whatsapp-fab__tooltip {
+    display: none;
+}
+
+.a-whatsapp-fab.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.5rem);
+}
+
+@media (min-width: 64em) and (hover: hover) {
+    .a-whatsapp-fab__tooltip {
+        display: block;
+        position: absolute;
+        right: calc(100% + 0.75rem);
+        padding: 0.5rem 0.75rem;
+        background-color: var(--c-bg-raised);
+        border: 1px solid rgba(201, 168, 124, 0.55);
+        color: var(--c-white);
+        font-family: var(--font-sans);
+        font-size: var(--text-xs);
+        letter-spacing: var(--ls-wide);
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--dur-fast) ease;
+    }
+
+    .a-whatsapp-fab:hover .a-whatsapp-fab__tooltip,
+    .a-whatsapp-fab:focus-visible .a-whatsapp-fab__tooltip {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .a-whatsapp-fab,
+    .a-whatsapp-fab__tooltip {
+        transition: none;
+    }
+
+    .a-whatsapp-fab:hover {
+        transform: none;
+    }
+}

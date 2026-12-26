@@ -11,6 +11,7 @@ import '@components/atoms/CustomCursor';
 import '@components/atoms/ParallaxTitle';
 import '@components/molecules/WorkCard';
 import '@components/molecules/NextWork';
+import '@components/atoms/WhatsAppFab';
 import '@components/molecules/ContactForm';
 import '@components/organisms/HeaderGlobal';
 import '@components/organisms/NavDrawer';
