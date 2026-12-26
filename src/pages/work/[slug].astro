@@ -1,0 +1,44 @@
+---
+import '@styles/pages/work-detail.css';
+import Layout from '@layouts/Layout.astro';
+import WorkGalleryScroll from '@components/organisms/WorkGalleryScroll.astro';
+import { getWorks, type WorkEntry } from '@utils/content';
+import { jsonLd, siteOrigin } from '@utils/jsonld';
+
+export async function getStaticPaths() {
+  const works = await getWorks();
+  return works.map((work) => ({ params: { slug: work.id }, props: { work } }));
+}
+
+interface Props {
+  work: WorkEntry;
+}
+
+const { work } = Astro.props;
+const { title, description, category, date, imageUrl, gallery, credits } = work.data;
+const origin = siteOrigin(Astro.site);
+const url = `${origin}/work/${work.id}`;
+
+const structuredData = jsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: title,
+  description,
+  url,
+  genre: category,
+  datePublished: date,
+  image: [imageUrl, ...gallery],
+  creator: { '@type': 'Person', name: 'Mercedes Astorima', url: `${origin}/` },
+  contributor: credits
+    .filter((credit) => credit.name !== 'Mercedes Astorima')
+    .map((credit) => ({ '@type': 'Person', name: credit.name, url: credit.url, jobTitle: credit.role })),
+});
+---
+
+<Layout title={`${title} | Mercedes Astorima`} description={description} image={imageUrl} type="article" footer={false}>
+  <script type="application/ld+json" slot="jsonld" set:html={structuredData} />
+
+  <div class="p-work-detail" id="page-work-detail">
+    <WorkGalleryScroll work={work} />
+  </div>
+</Layout>

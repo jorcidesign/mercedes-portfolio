@@ -1,0 +1,24 @@
+---
+import './WorkInfo.css';
+
+interface Props {
+  title: string;
+  category: string;
+  date: string;
+  description: string;
+  href?: string;
+}
+
+const { title, category, date, description, href } = Astro.props;
+---
+
+<div class="a-work-info">
+  <div class="a-work-info__meta">
+    <span class="a-work-info__category">{category}</span>
+    <span class="a-work-info__date">{`{${date}}`}</span>
+  </div>
+
+  {href ? <a href={href} class="a-work-info__title">{title}</a> : <h3 class="a-work-info__title">{title}</h3>}
+
+  <p class="a-work-info__desc">{description}</p>
+</div>

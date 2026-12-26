@@ -1,0 +1,47 @@
+---
+import Layout from '@layouts/Layout.astro';
+import NavButton from '@components/atoms/NavButton.astro';
+---
+
+<Layout title="Página no encontrada | Mercedes Astorima" description="La página que buscas no existe o fue movida.">
+  <meta name="robots" content="noindex" slot="head" />
+
+  <section class="p-not-found">
+    <p class="p-not-found__code" aria-hidden="true">404</p>
+    <h1 class="p-not-found__title">Esta página no existe</h1>
+    <p class="p-not-found__text">Puede que el enlace haya cambiado o que ya no esté disponible.</p>
+    <NavButton text="VOLVER AL INICIO" variant="bracket" href="/" />
+  </section>
+</Layout>
+
+<style is:global>
+  .p-not-found {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4, 1rem);
+    padding: 8rem 1.5rem 4rem;
+    text-align: center;
+    background: var(--c-white, #fff);
+    color: var(--c-black, #000);
+  }
+  .p-not-found__code {
+    font-family: var(--font-display, serif);
+    font-style: italic;
+    font-size: clamp(6rem, 22vw, 18rem);
+    line-height: 0.85;
+  }
+  .p-not-found__title {
+    font-family: var(--font-display, serif);
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+  .p-not-found__text {
+    font-family: var(--font-sans);
+    max-width: 32rem;
+    opacity: 0.7;
+  }
+</style>

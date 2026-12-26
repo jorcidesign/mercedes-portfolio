@@ -38,3 +38,32 @@ html[data-footer='hidden'] .l-footer-slot {
         transition: none;
     }
 }
+
+/* Custom elements de página y de intro: cajas de bloque transparentes */
+c-home-page,
+c-parallax-title,
+c-hero-canvas,
+c-hero-text-canvas,
+c-signature-draw,
+c-logo-curtain,
+c-work-gallery-scroll,
+c-work-card,
+c-next-work,
+c-contact-form,
+c-service-stack {
+    display: block;
+}
+
+c-hero-intro {
+    display: contents;
+}
+
+/* Heading contenedor: un único <h1> que agrupa varios títulos parallax */
+.u-heading {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    display: block;
+}

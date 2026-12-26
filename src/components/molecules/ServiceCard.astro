@@ -1,0 +1,47 @@
+---
+import './ServiceCard.css';
+import ResponsiveImage from '@components/atoms/ResponsiveImage.astro';
+import NavButton from '@components/atoms/NavButton.astro';
+import type { ServiceEntry } from '@utils/content';
+
+interface Props {
+  service: ServiceEntry;
+  index: number;
+  eager?: boolean;
+}
+
+const { service, index, eager = false } = Astro.props;
+const { id, title, description, features, price, imageUrl, imageAlt } = service.data;
+const formattedIndex = String(index + 1).padStart(2, '0');
+---
+
+<article class="m-service-card" id={`service-card-${id}`}>
+  <header class="m-service-card__header">
+    <h2 class="m-service-card__title">{title}</h2>
+    <span class="m-service-card__index">{formattedIndex}</span>
+  </header>
+
+  <div class="m-service-card__body">
+    <div class="m-service-card__left">
+      <div class="m-service-card__text-content">
+        <p class="m-service-card__desc">{description}</p>
+        <ul class="m-service-card__features">
+          {features.map((feature) => <li>{feature}</li>)}
+        </ul>
+      </div>
+
+      <div class="m-service-card__action-block">
+        <span class="m-service-card__price">{price}</span>
+        <div class="m-service-card__btn-wrapper">
+          <NavButton text="SOLICITAR" variant="bracket" href="/contact" />
+        </div>
+      </div>
+    </div>
+
+    <div class="m-service-card__right">
+      <div class="m-service-card__img-wrapper">
+        <ResponsiveImage src={imageUrl} alt={imageAlt} eager={eager} aspectRatio="4 / 3" sizes="(min-width: 64em) 45vw, 100vw" />
+      </div>
+    </div>
+  </div>
+</article>

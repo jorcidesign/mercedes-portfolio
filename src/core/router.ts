@@ -67,3 +67,9 @@ export function initRouter(): Swup {
   syncRouteState();
   return instance;
 }
+
+/** Programmatic Swup navigation (falls back to a full page load). */
+export function navigateTo(url: string): void {
+  if (swup) void swup.navigate(url);
+  else window.location.assign(url);
+}

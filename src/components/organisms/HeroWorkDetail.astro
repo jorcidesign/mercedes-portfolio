@@ -1,0 +1,35 @@
+---
+import './HeroWorkDetail.css';
+import ParallaxTitle from '@components/atoms/ParallaxTitle.astro';
+import { formatWorkDate, type WorkEntry } from '@utils/content';
+
+interface Props {
+  work: WorkEntry;
+}
+
+const { work } = Astro.props;
+const { title, category, description, date } = work.data;
+const words = title.split(' ');
+const topText = words[0] ?? title;
+const bottomText = words.slice(1).join(' ');
+---
+
+<section class="o-hero-work-detail">
+  <div class="o-hero-work-detail__container">
+    <div class="o-hero-work-detail__grid">
+      <div class="o-hero-work-detail__text-col">
+        <h1 class="o-hero-work-detail__titles u-heading">
+          <ParallaxTitle text={topText} tag="span" font="sans" speed={0.15} align="center" class="o-hero-work-detail__title" />
+          {bottomText && <ParallaxTitle text={bottomText} tag="span" font="serif" fontStyle="italic" speed={0.05} align="center" class="o-hero-work-detail__title" />}
+        </h1>
+
+        <span class="o-hero-work-detail__category">{category} · <time datetime={date}>{formatWorkDate(date)}</time></span>
+        <div class="o-hero-work-detail__desc-wrapper">
+          <p class="o-hero-work-detail__description">{description}</p>
+        </div>
+      </div>
+
+      <div class="o-hero-work-detail__empty-col"></div>
+    </div>
+  </div>
+</section>

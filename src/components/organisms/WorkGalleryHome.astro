@@ -1,0 +1,27 @@
+---
+import './WorkGalleryHome.css';
+import WorkCard from '@components/molecules/WorkCard.astro';
+import type { WorkEntry } from '@utils/content';
+
+interface Props {
+  works: WorkEntry[];
+}
+
+const { works } = Astro.props;
+---
+
+<section class="o-work-gallery-home" id="work-gallery" aria-labelledby="work-gallery-title">
+  <div class="o-work-gallery-home__header">
+    <h2 class="o-work-gallery-home__title" id="work-gallery-title">TRABAJOS DESTACADOS</h2>
+  </div>
+
+  <div class="o-work-gallery-home__grid" id="work-gallery-grid">
+    {
+      works.length > 0 ? (
+        works.map((work) => <WorkCard work={work} />)
+      ) : (
+        <p class="o-work-gallery-home__empty">Aún no hay trabajos publicados. ¡Vuelve pronto!</p>
+      )
+    }
+  </div>
+</section>

@@ -1,0 +1,34 @@
+---
+import './WorkCard.css';
+import ResponsiveImage from '@components/atoms/ResponsiveImage.astro';
+import WorkInfo from '@components/atoms/WorkInfo.astro';
+import NavButton from '@components/atoms/NavButton.astro';
+import type { WorkEntry } from '@utils/content';
+
+interface Props {
+  work: WorkEntry;
+  eager?: boolean;
+}
+
+const { work, eager = false } = Astro.props;
+const { title, description, category, date, imageUrl, imageAlt, layout, id } = work.data;
+const href = `/work/${work.id}`;
+const layoutClass = layout === 'image-right' ? 'm-work-card--right' : 'm-work-card--left';
+---
+
+<c-work-card>
+  <article class={`m-work-card ${layoutClass}`} id={`work-card-${id}`}>
+    <div class="m-work-card__media" id={`work-card-media-${id}`}>
+      <a href={href} class="m-work-card__media-link" tabindex="-1" aria-hidden="true">
+        <ResponsiveImage src={imageUrl} alt={imageAlt} eager={eager} hoverZoom parallax="vertical" sizes="(min-width: 64em) 45vw, 100vw" />
+      </a>
+    </div>
+
+    <div class="m-work-card__content">
+      <WorkInfo title={title} category={category} date={date} description={description} href={href} />
+      <div class="m-work-card__action">
+        <NavButton text="VER ÁLBUM" variant="bracket" href={href} />
+      </div>
+    </div>
+  </article>
+</c-work-card>

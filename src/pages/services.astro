@@ -1,0 +1,54 @@
+---
+import '@styles/pages/services.css';
+import Layout from '@layouts/Layout.astro';
+import ParallaxTitle from '@components/atoms/ParallaxTitle.astro';
+import ServiceStack from '@components/organisms/ServiceStack.astro';
+import { getServices } from '@utils/content';
+import { jsonLd, siteOrigin } from '@utils/jsonld';
+
+const services = await getServices();
+const origin = siteOrigin(Astro.site);
+const title = 'Servicios de maquillaje | Mercedes Astorima';
+const description = 'Maquillaje de novia, maquillaje social y clases de automaquillaje con Mercedes Astorima en Lima, Perú.';
+
+const parsePrice = (price: string): { price: string; priceCurrency: string } | null => {
+  const match = price.match(/\$\s*(\d+(?:\.\d+)?)\s*(USD)?/i);
+  return match?.[1] ? { price: match[1], priceCurrency: 'USD' } : null;
+};
+
+const structuredData = jsonLd({
+  '@context': 'https://schema.org',
+  '@graph': services.map((service) => {
+    const offer = parsePrice(service.data.price);
+    return {
+      '@type': 'Service',
+      name: service.data.title,
+      description: service.data.description,
+      image: service.data.imageUrl,
+      serviceType: service.data.title,
+      areaServed: { '@type': 'City', name: 'Lima' },
+      provider: { '@type': 'Person', name: 'Mercedes Astorima', url: `${origin}/` },
+      ...(offer ? { offers: { '@type': 'Offer', ...offer, url: `${origin}/contact`, description: service.data.price } } : {}),
+    };
+  }),
+});
+---
+
+<Layout title={title} description={description} image={services[0]?.data.imageUrl}>
+  <script type="application/ld+json" slot="jsonld" set:html={structuredData} />
+
+  <div class="p-services" id="page-services">
+    <header class="p-services__hero">
+      <div class="p-services__hero-container">
+        <h1 class="p-services__hero-content u-heading">
+          <ParallaxTitle text="MIS" tag="span" font="sans" speed={0.15} class="p-services__title-top" />
+          <ParallaxTitle text="SERVICIOS" tag="span" font="serif" fontStyle="italic" speed={0.05} class="p-services__title-bottom" />
+        </h1>
+      </div>
+    </header>
+
+    <div class="p-services__content">
+      {services.length > 0 ? <ServiceStack services={services} /> : <p class="p-services__empty">No hay servicios disponibles por ahora.</p>}
+    </div>
+  </div>
+</Layout>

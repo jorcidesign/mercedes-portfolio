@@ -1,0 +1,26 @@
+---
+import './WorkGalleryCard.css';
+import ResponsiveImage from '@components/atoms/ResponsiveImage.astro';
+import type { WorkEntry } from '@utils/content';
+
+interface Props {
+  work: WorkEntry;
+  eager?: boolean;
+}
+
+const { work, eager = false } = Astro.props;
+const { title, category, imageUrl, imageAlt, id } = work.data;
+---
+
+<article class="m-work-gallery-card" id={`gallery-card-${id}`}>
+  <a href={`/work/${work.id}`} class="m-work-gallery-card__link">
+    <div class="m-work-gallery-card__media">
+      <ResponsiveImage src={imageUrl} alt={imageAlt} eager={eager} hoverZoom parallax="vertical" sizes="(min-width: 48em) 45vw, 100vw" />
+    </div>
+
+    <div class="m-work-gallery-card__info">
+      <h3 class="m-work-gallery-card__title">{title}</h3>
+      <p class="m-work-gallery-card__category">{category}</p>
+    </div>
+  </a>
+</article>

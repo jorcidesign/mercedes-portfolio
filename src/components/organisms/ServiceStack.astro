@@ -1,0 +1,19 @@
+---
+import './ServiceStack.css';
+import ServiceCard from '@components/molecules/ServiceCard.astro';
+import type { ServiceEntry } from '@utils/content';
+
+interface Props {
+  services: ServiceEntry[];
+}
+
+const { services } = Astro.props;
+---
+
+<c-service-stack>
+  <section class="o-service-stack">
+    <div class="o-service-stack__wrapper">
+      {services.map((service, index) => <ServiceCard service={service} index={index} eager={index === 0} />)}
+    </div>
+  </section>
+</c-service-stack>

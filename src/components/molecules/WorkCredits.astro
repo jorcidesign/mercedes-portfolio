@@ -1,0 +1,26 @@
+---
+import './WorkCredits.css';
+
+interface Props {
+  credits: Array<{ id: number; role: string; name: string; url: string }>;
+}
+
+const { credits } = Astro.props;
+---
+
+<div class="m-work-credits">
+  {
+    credits.length > 0 && (
+      <div class="m-work-credits__list">
+        {credits.map((credit) => (
+          <div class="m-work-credits__item">
+            <span class="m-work-credits__role">{credit.role}</span>
+            <a href={credit.url} target="_blank" rel="noopener noreferrer" class="m-work-credits__name">
+              {credit.name}
+            </a>
+          </div>
+        ))}
+      </div>
+    )
+  }
+</div>

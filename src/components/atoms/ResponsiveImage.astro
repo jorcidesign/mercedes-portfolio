@@ -17,6 +17,8 @@ interface Props {
   objectPosition?: string;
   id?: string;
   slotId?: string;
+  /** Replaces aspectRatio with the real one once the image loads (gallery tracks). */
+  adaptive?: boolean;
 }
 
 const {
@@ -34,6 +36,7 @@ const {
   objectPosition,
   id,
   slotId,
+  adaptive = false,
 } = Astro.props;
 
 const largest = widths.length > 0 ? Math.max(...widths) : 1200;
@@ -54,6 +57,7 @@ const imgStyle = [`object-fit: ${objectFit}`, objectPosition ? `object-position:
   id={id}
   class:list={['a-image-reveal', { 'a-image-reveal--hover': hoverZoom }, className]}
   data-parallax={parallax}
+  data-adaptive={adaptive ? '' : undefined}
 >
   <div class="a-image-reveal__frame" style={frameStyle} data-slot-id={slotId}>
     <div class="a-image-reveal__parallax">

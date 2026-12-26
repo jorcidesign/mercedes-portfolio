@@ -1,0 +1,23 @@
+---
+import './ParallaxTitle.css';
+
+interface Props {
+  text: string;
+  tag?: 'h1' | 'h2' | 'p' | 'span' | 'div';
+  font?: 'sans' | 'serif';
+  fontStyle?: 'normal' | 'italic';
+  speed?: number;
+  align?: 'left' | 'right' | 'center';
+  class?: string;
+}
+
+const { text, tag = 'div', font = 'sans', fontStyle = 'normal', speed = 0.1, align = 'left', class: className } = Astro.props;
+const Tag = tag;
+---
+
+<c-parallax-title
+  class:list={['a-parallax-title', font === 'serif' ? 'a-parallax-title--serif' : 'a-parallax-title--sans', { 'a-parallax-title--italic': fontStyle === 'italic' }, `a-parallax-title--${align}`, className]}
+  data-speed={speed}
+>
+  <Tag class="a-parallax-title__inner">{text}</Tag>
+</c-parallax-title>

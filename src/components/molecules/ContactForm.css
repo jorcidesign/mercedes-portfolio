@@ -1,0 +1,75 @@
+/* ============================================================
+   MOLÉCULA — CONTACT FORM
+   ============================================================ */
+.m-contact-form {
+    width: 100%;
+}
+
+.m-contact-form__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    /* Móvil: 1 sola columna */
+    gap: var(--space-4);
+}
+
+.m-contact-form__action {
+    margin-top: var(--space-8);
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* ============================================
+   BREAKPOINTS — DESKTOP
+   ============================================ */
+@media (min-width: 48em) {
+    .m-contact-form__grid {
+        /* Desktop: 2 columnas */
+        grid-template-columns: repeat(2, 1fr);
+        column-gap: 4vw;
+        row-gap: var(--space-6);
+    }
+
+    /* Forzamos a que Email y Mensaje ocupen todo el ancho */
+    .m-contact-form__full-width {
+        grid-column: 1 / -1;
+    }
+}
+.m-contact-form [hidden] {
+    display: none !important;
+}
+
+.m-contact-form__honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.m-contact-form__success {
+    margin-bottom: 2rem;
+    outline: none;
+}
+
+.m-contact-form__success-title {
+    font-family: var(--font-display, serif);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.m-contact-form__success p {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+}
+
+.m-contact-form__error {
+    color: var(--c-error, #e40a13);
+    margin-top: 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+}
+
+.m-contact-form.is-sending .m-contact-form__action {
+    pointer-events: none;
+    opacity: 0.5;
+}

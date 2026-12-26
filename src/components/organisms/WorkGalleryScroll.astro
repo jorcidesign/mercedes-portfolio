@@ -1,0 +1,61 @@
+---
+import './WorkGalleryScroll.css';
+import ResponsiveImage from '@components/atoms/ResponsiveImage.astro';
+import WorkCredits from '@components/molecules/WorkCredits.astro';
+import NextWork from '@components/molecules/NextWork.astro';
+import HeroWorkDetail from '@components/organisms/HeroWorkDetail.astro';
+import type { WorkEntry } from '@utils/content';
+
+interface Props {
+  work: WorkEntry;
+}
+
+type Slot =
+  | { type: 'image'; src: string; alt: string; size: 'main' | 'regular' | 'small' }
+  | { type: 'credits' }
+  | { type: 'next-work' };
+
+const { work } = Astro.props;
+const { title, imageUrl, imageAlt, gallery, credits, nextWork } = work.data;
+
+const slots: Slot[] = [{ type: 'image', src: imageUrl, alt: imageAlt, size: 'main' }];
+gallery.forEach((src, i) => {
+  slots.push({ type: 'image', src, alt: `${title} — fotografía ${i + 2}`, size: i % 2 === 0 ? 'small' : 'regular' });
+});
+if (credits.length > 0 || nextWork) slots.push({ type: 'credits' });
+if (nextWork) slots.push({ type: 'next-work' });
+---
+
+<c-work-gallery-scroll data-next-slug={nextWork?.slug}>
+  <section class="o-work-gallery-scroll" id="work-gallery-wrapper">
+    <div class="o-work-gallery-scroll__sticky" id="work-gallery-sticky">
+      <div class="o-work-gallery-scroll__anillo" id="el-anillo-fijo"></div>
+
+      <div id="work-gallery-track-slot">
+        <div class="o-gallery-track" id="work-gallery-track">
+          <div class="o-gallery-track__files" style="margin-left: calc(100vw - var(--anillo-width))">
+            {
+              slots.map((slot, i) => (
+                <div
+                  class:list={['o-gallery-track__item', slot.type === 'image' && `o-gallery-track__item--${slot.size}`]}
+                  id={`gallery-slot-${i}`}
+                  data-ghost-target={i === 0 ? '' : undefined}
+                >
+                  {slot.type === 'image' && (
+                    <ResponsiveImage src={slot.src} alt={slot.alt} eager={i === 0} adaptive aspectRatio="4 / 5" sizes="(min-width: 48em) 60vh, 75vw" />
+                  )}
+                  {slot.type === 'credits' && <WorkCredits credits={credits} />}
+                  {slot.type === 'next-work' && <NextWork nextWork={nextWork} />}
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <div id="work-gallery-hero-slot">
+        <HeroWorkDetail work={work} />
+      </div>
+    </div>
+  </section>
+</c-work-gallery-scroll>

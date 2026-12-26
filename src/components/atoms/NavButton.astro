@@ -6,10 +6,11 @@ interface Props {
   variant?: 'outline' | 'bracket';
   href?: string;
   id?: string;
+  type?: 'button' | 'submit';
   ariaControls?: string;
 }
 
-const { text, variant = 'outline', href, id, ariaControls } = Astro.props;
+const { text, variant = 'outline', href, id, type = 'button', ariaControls } = Astro.props;
 const classes = `a-nav-button a-nav-button--${variant} theme-dark`;
 ---
 
@@ -19,7 +20,7 @@ const classes = `a-nav-button a-nav-button--${variant} theme-dark`;
       <span class="text-inner">{text}</span>
     </a>
   ) : (
-    <button type="button" id={id} class={classes} data-theme-aware aria-expanded="false" aria-controls={ariaControls}>
+    <button type={type} id={id} class={classes} data-theme-aware aria-expanded={ariaControls ? 'false' : undefined} aria-controls={ariaControls}>
       <span class="text-inner">{text}</span>
     </button>
   )

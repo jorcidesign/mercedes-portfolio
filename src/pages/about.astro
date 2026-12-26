@@ -1,0 +1,84 @@
+---
+import '@styles/pages/about.css';
+import Layout from '@layouts/Layout.astro';
+import ParallaxTitle from '@components/atoms/ParallaxTitle.astro';
+import ResponsiveImage from '@components/atoms/ResponsiveImage.astro';
+import { getEntry } from 'astro:content';
+import { getSocials } from '@utils/content';
+import { jsonLd, siteOrigin } from '@utils/jsonld';
+
+const [about, socials] = await Promise.all([getEntry('about', 'about'), getSocials()]);
+const sections = about?.data.sections ?? [];
+const origin = siteOrigin(Astro.site);
+const title = 'Sobre mí | Mercedes Astorima';
+const description =
+  'Conoce a Mercedes Astorima: más de 15 años de trayectoria en maquillaje profesional y estilismo, de los teatros de Lima a tus mejores ocasiones.';
+
+const gridModifier = (orientation: 'portrait' | 'landscape', index: number): string =>
+  orientation === 'landscape' ? 'p-about__grid--landscape' : index % 2 === 0 ? 'p-about__grid--portrait-left' : 'p-about__grid--portrait-right';
+
+const structuredData = jsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: title,
+  description,
+  url: `${origin}/about`,
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Mercedes Astorima',
+    jobTitle: 'Maquilladora profesional y estilista',
+    image: sections[0]?.imageUrl,
+    url: `${origin}/`,
+    sameAs: socials.map((s) => s.url),
+  },
+});
+---
+
+<Layout title={title} description={description} image={sections[0]?.imageUrl}>
+  <script type="application/ld+json" slot="jsonld" set:html={structuredData} />
+
+  <div class="p-about" id="page-about">
+    <header class="p-about__hero">
+      <div class="p-about__hero-container">
+        <h1 class="u-heading">
+          <ParallaxTitle text="MERCEDES" tag="span" font="sans" speed={0.15} class="p-about__title p-about__title--left" />
+          <ParallaxTitle text="ASTORIMA" tag="span" font="serif" speed={0.1} class="p-about__title p-about__title--right" />
+          <ParallaxTitle text="MAKEUP" tag="span" font="sans" speed={0.08} align="right" class="p-about__title p-about__title--right" />
+          <ParallaxTitle text="ARTIST" tag="span" font="serif" speed={0.04} align="right" class="p-about__title p-about__title--left" />
+        </h1>
+      </div>
+      <span class="p-about__hero-index" aria-hidden="true">Lima — Perú — 2026</span>
+    </header>
+
+    <div class="p-about__content">
+      {
+        sections.map((section, index) => (
+          <>
+            <div class={`p-about__grid ${gridModifier(section.orientation, index)}`}>
+              <div class="p-about__col-img">
+                <span class="p-about__section-num" aria-hidden="true">{`0${index + 1}`}</span>
+                <div class={`p-about__img-wrapper p-about__img-wrapper--${section.orientation}`}>
+                  <ResponsiveImage
+                    src={section.imageUrl}
+                    alt={section.imageAlt}
+                    aspectRatio={section.orientation === 'landscape' ? '4 / 3' : '3 / 4'}
+                    parallax="vertical"
+                    eager={index === 0}
+                    objectPosition="center top"
+                    sizes="(min-width: 64em) 50vw, 100vw"
+                  />
+                </div>
+              </div>
+
+              <div class="p-about__col-text">
+                {index === 0 && <h2 class="p-about__subtitle">Sobre mí</h2>}
+                <div class="p-about__copy" set:html={section.description} />
+              </div>
+            </div>
+            {index < sections.length - 1 && <span class="p-about__divider" aria-hidden="true" />}
+          </>
+        ))
+      }
+    </div>
+  </div>
+</Layout>

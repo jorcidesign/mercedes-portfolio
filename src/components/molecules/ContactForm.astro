@@ -1,0 +1,35 @@
+---
+import './ContactForm.css';
+import InputField from '@components/atoms/InputField.astro';
+import NavButton from '@components/atoms/NavButton.astro';
+
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
+---
+
+<c-contact-form>
+  <form class="m-contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+    <div class="m-contact-form__success" id="form-success" role="status" aria-live="polite" tabindex="-1" hidden>
+      <h3 class="m-contact-form__success-title">¡Gracias por escribir!</h3>
+      <p>He recibido tu mensaje. Me pondré en contacto contigo muy pronto para que diseñemos juntas tu próximo look.</p>
+    </div>
+
+    <div id="form-content">
+      <input type="hidden" name="access_key" value={accessKey} />
+      <input type="hidden" name="subject" value="¡Nuevo mensaje desde el Portafolio de Maquillaje!" />
+      <input type="checkbox" name="botcheck" class="m-contact-form__honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <div class="m-contact-form__grid">
+        <div><InputField id="name" label="Nombre" type="text" required autocomplete="name" /></div>
+        <div><InputField id="phone" label="Teléfono" type="tel" autocomplete="tel" /></div>
+        <div class="m-contact-form__full-width"><InputField id="email" label="E-Mail" type="email" required autocomplete="email" /></div>
+        <div class="m-contact-form__full-width"><InputField id="message" label="Mensaje" type="textarea" required /></div>
+      </div>
+
+      <div class="m-contact-form__error" id="form-error" role="alert" hidden></div>
+
+      <div class="m-contact-form__action">
+        <NavButton text="ENVIAR MENSAJE" variant="bracket" type="submit" />
+      </div>
+    </div>
+  </form>
+</c-contact-form>

@@ -1,0 +1,51 @@
+---
+import '@styles/pages/work.css';
+import Layout from '@layouts/Layout.astro';
+import ParallaxTitle from '@components/atoms/ParallaxTitle.astro';
+import WorkGallerySection from '@components/organisms/WorkGallerySection.astro';
+import { getWorks } from '@utils/content';
+import { jsonLd, siteOrigin } from '@utils/jsonld';
+
+const works = await getWorks();
+const origin = siteOrigin(Astro.site);
+const title = 'Portafolio de maquillaje | Mercedes Astorima';
+const description = 'Mis mejores trabajos de maquillaje social, de novias y editorial en Lima, Perú.';
+
+const structuredData = jsonLd({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: `${origin}/work`,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: works.map((work, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: `${origin}/work/${work.id}`,
+      name: work.data.title,
+    })),
+  },
+});
+---
+
+<Layout title={title} description={description} image={works[0]?.data.imageUrl}>
+  <script type="application/ld+json" slot="jsonld" set:html={structuredData} />
+
+  <div class="p-work" id="page-work">
+    <header class="p-work__hero">
+      <div class="p-work__hero-container">
+        <h1 class="p-work__hero-content u-heading">
+          <ParallaxTitle text="MIS MEJORES" tag="span" font="sans" speed={0.15} class="p-work__title-top" />
+          <ParallaxTitle text="TRABAJOS" tag="span" font="serif" fontStyle="italic" speed={0.05} class="p-work__title-bottom" />
+        </h1>
+      </div>
+    </header>
+
+    <div class="p-work__content">
+      <div class="p-work__content-container">
+        {works.length > 0 ? <WorkGallerySection works={works} /> : <p class="p-work__empty">Aún no hay trabajos en la galería.</p>}
+      </div>
+    </div>
+  </div>
+</Layout>

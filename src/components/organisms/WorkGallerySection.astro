@@ -1,0 +1,26 @@
+---
+import './WorkGallerySection.css';
+import WorkGalleryCard from '@components/molecules/WorkGalleryCard.astro';
+import type { WorkEntry } from '@utils/content';
+
+interface Props {
+  works: WorkEntry[];
+}
+
+const { works } = Astro.props;
+const left = works.filter((_, index) => index % 2 === 0);
+const right = works.filter((_, index) => index % 2 === 1);
+---
+
+<section class="o-work-gallery">
+  <div class="o-work-gallery__wrapper">
+    <div class="o-work-gallery__columns">
+      <div class="o-work-gallery__col o-work-gallery__col--left">
+        {left.map((work, i) => <div class="o-work-gallery__item"><WorkGalleryCard work={work} eager={i === 0} /></div>)}
+      </div>
+      <div class="o-work-gallery__col o-work-gallery__col--right">
+        {right.map((work) => <div class="o-work-gallery__item"><WorkGalleryCard work={work} /></div>)}
+      </div>
+    </div>
+  </div>
+</section>

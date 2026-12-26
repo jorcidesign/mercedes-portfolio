@@ -1,0 +1,26 @@
+---
+import './InputField.css';
+
+interface Props {
+  id: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'textarea';
+  required?: boolean;
+  autocomplete?: string;
+}
+
+const { id, label, type = 'text', required = false, autocomplete } = Astro.props;
+const errorId = `${id}-error`;
+---
+
+<div class="a-input-field">
+  <label class="a-input-field__label" for={id}>{label}{required && <span aria-hidden="true"> *</span>}</label>
+  {
+    type === 'textarea' ? (
+      <textarea class="a-input-field__control a-input-field__control--area" id={id} name={id} required={required} aria-describedby={errorId}></textarea>
+    ) : (
+      <input class="a-input-field__control" type={type} id={id} name={id} required={required} autocomplete={autocomplete} inputmode={type === 'tel' ? 'tel' : undefined} aria-describedby={errorId} />
+    )
+  }
+  <span class="a-input-field__error" id={errorId} hidden></span>
+</div>

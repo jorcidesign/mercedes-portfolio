@@ -1,0 +1,15 @@
+---
+import './HeroMain.css';
+import ParallaxTitle from '@components/atoms/ParallaxTitle.astro';
+---
+
+<section class="o-hero-main">
+  <div class="o-hero-main__container">
+    <div class="o-hero-main__content">
+      <h1 class="u-heading">
+        <ParallaxTitle text="LO ÚLTIMO" tag="span" font="sans" speed={0.15} class="o-hero-main__title-top" />
+        <ParallaxTitle text="LO MEJOR" tag="span" font="serif" fontStyle="italic" speed={0.05} class="o-hero-main__title-bottom" />
+      </h1>
+    </div>
+  </div>
+</section>

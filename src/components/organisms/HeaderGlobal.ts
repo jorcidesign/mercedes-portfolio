@@ -26,8 +26,8 @@ export class HeaderGlobal extends BasePage {
       document.removeEventListener(NAV_DRAWER_EVENT, onChange);
     });
 
-    // Pages with an intro (Home) set <html data-defer-header> and call fadeIn() later.
-    if (!('deferHeader' in document.documentElement.dataset)) this.fadeIn();
+    // Home reveals the header itself once its intro has played (see HomePage).
+    if (!document.querySelector('c-home-page')) this.fadeIn();
   }
 
   fadeIn(): void {

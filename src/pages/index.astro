@@ -1,18 +1,56 @@
 ---
+import '@styles/pages/home.css';
 import Layout from '@layouts/Layout.astro';
-import ResponsiveImage from '@components/atoms/ResponsiveImage.astro';
-import { getCollection } from 'astro:content';
+import HeroIntro from '@components/organisms/HeroIntro.astro';
+import HeroMain from '@components/organisms/HeroMain.astro';
+import WorkGalleryHome from '@components/organisms/WorkGalleryHome.astro';
+import { getFeaturedWorks, getFooterData, getHeroImages, getSocials } from '@utils/content';
+import { jsonLd, siteOrigin } from '@utils/jsonld';
 
-const works = await getCollection('works');
-const first = works[0];
+const [works, heroImages, footer, socials] = await Promise.all([getFeaturedWorks(), getHeroImages(), getFooterData(), getSocials()]);
+const origin = siteOrigin(Astro.site);
+const sameAs = socials.map((s) => s.url);
+
+const structuredData = jsonLd({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${origin}/#person`,
+      name: 'Mercedes Astorima',
+      jobTitle: 'Maquilladora profesional y estilista',
+      url: `${origin}/`,
+      image: heroImages[0],
+      sameAs,
+    },
+    {
+      '@type': 'BeautySalon',
+      '@id': `${origin}/#business`,
+      name: 'Mercedes Astorima Makeup',
+      description: 'Maquillaje social, de novias, editorial y estilismo en Lima, Perú.',
+      url: `${origin}/`,
+      image: heroImages[0],
+      email: footer?.email,
+      telephone: footer?.phone,
+      address: { '@type': 'PostalAddress', addressLocality: 'Lima', addressCountry: 'PE' },
+      areaServed: 'Lima, Perú',
+      founder: { '@id': `${origin}/#person` },
+      sameAs,
+    },
+  ],
+});
 ---
 
-<Layout>
-  <h1>Mercedes Astorima</h1>
-  <p>Lote 3A — {works.length} trabajos cargados.</p>
-  {first && (
-    <div style="max-width: 360px">
-      <ResponsiveImage src={first.data.imageUrl} alt={first.data.imageAlt} eager parallax="vertical" hoverZoom />
-    </div>
-  )}
+<Layout
+  title="Mercedes Astorima | Maquillaje Profesional y Estilismo en Lima"
+  description="Portafolio oficial de Mercedes Astorima. Maquillaje social, de novias, editorial y estilismo en Lima, Perú."
+  image={heroImages[0]}
+>
+  <script type="application/ld+json" slot="jsonld" set:html={structuredData} />
+
+  <c-home-page class="p-home" id="page-home">
+    <HeroIntro images={heroImages} />
+    <HeroMain />
+    <WorkGalleryHome works={works} />
+  </c-home-page>
 </Layout>
