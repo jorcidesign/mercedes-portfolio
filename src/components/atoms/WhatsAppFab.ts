@@ -1,9 +1,10 @@
 import { BasePage } from '../BasePage';
-import { CONTACT_SERVICE_CHANGE_EVENT } from '@core/events';
+import { CONTACT_SERVICE_CHANGE_EVENT, CONTENT_REPLACE_EVENT } from '@core/events';
 import { NAV_DRAWER_EVENT } from '@components/organisms/NavDrawer';
 import { currentPath } from '@stores/router';
 import { buildWhatsAppUrl } from '@utils/whatsapp';
 import { isWorkDetailPath } from '@utils/path';
+import { MOBILE_GALLERY_QUERY } from '@utils/viewport';
 
 const DEFAULT_MESSAGE = 'Hola Mercedes, vi tu portafolio y quisiera información sobre tus servicios.';
 
@@ -13,6 +14,9 @@ const PAGE_MESSAGES: Record<string, string> = {
   '/services': 'Hola Mercedes, quisiera información sobre tus servicios de maquillaje.',
   '/contact': 'Hola Mercedes, quisiera hacerte una consulta.',
 };
+
+/** While any of these is on screen the button steps aside (mobile work detail). */
+const YIELD_TARGETS = '#gallery-slot-0, #next-work-trigger';
 
 /** Title of the current work, read from the page's <h1>. */
 function workTitle(): string {
@@ -26,6 +30,7 @@ export class WhatsAppFab extends BasePage {
   private link: HTMLAnchorElement | null = null;
   private path = '/';
   private contactMessage = '';
+  private yieldObserver: IntersectionObserver | null = null;
 
   protected override onEnter(): void {
     this.link = this.querySelector('a');
@@ -50,11 +55,41 @@ export class WhatsAppFab extends BasePage {
     });
     this.path = currentPath.get();
 
+    const mobile = window.matchMedia(MOBILE_GALLERY_QUERY);
+    const watch = (): void => this.watchYieldTargets(mobile.matches);
+    mobile.addEventListener('change', watch);
+    document.addEventListener(CONTENT_REPLACE_EVENT, watch);
+    watch();
+
     this.addCleanup(() => {
+      mobile.removeEventListener('change', watch);
+      document.removeEventListener(CONTENT_REPLACE_EVENT, watch);
+      this.watchYieldTargets(false);
       document.removeEventListener(NAV_DRAWER_EVENT, onDrawer);
       document.removeEventListener(CONTACT_SERVICE_CHANGE_EVENT, onService);
       unsubscribe();
     });
+  }
+
+  /** (Re)observes the current page; the targets only exist on a work detail. */
+  private watchYieldTargets(enabled: boolean): void {
+    this.yieldObserver?.disconnect();
+    this.yieldObserver = null;
+    const targets = enabled ? document.querySelectorAll(YIELD_TARGETS) : [];
+    if (targets.length === 0) {
+      this.link?.classList.remove('is-yielding');
+      return;
+    }
+
+    const visible = new Set<Element>();
+    this.yieldObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      });
+      this.link?.classList.toggle('is-yielding', visible.size > 0);
+    });
+    targets.forEach((target) => this.yieldObserver?.observe(target));
   }
 
   private message(): string {

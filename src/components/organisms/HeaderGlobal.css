@@ -201,3 +201,25 @@
         color: var(--c-black);
     }
 }
+
+/* ============================================================
+   DETALLE MÓVIL: logo y MENÚ legibles sobre las fotos
+   (misma consulta que MOBILE_GALLERY_QUERY)
+   ============================================================ */
+@media (max-width: 48em), (pointer: coarse) and (max-width: 64em) {
+    body:has(.p-work-detail) .o-header-global:not(.is-drawer-open) .a-logo-isotype,
+    body:has(.p-work-detail) .o-header-global:not(.is-drawer-open) #menu-toggle:not(:hover) {
+        background-color: rgba(255, 255, 255, 0.72);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+    }
+
+    /* Aire alrededor de la M sin moverla de sitio */
+    body:has(.p-work-detail) .o-header-global .a-logo-isotype {
+        box-sizing: content-box;
+        display: block;
+        width: 100%;
+        margin: -0.35rem;
+        padding: 0.35rem;
+    }
+}

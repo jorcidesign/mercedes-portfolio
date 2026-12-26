@@ -59,6 +59,30 @@ c-whatsapp-fab {
     transform: translateY(0.5rem);
 }
 
+/* Cede el sitio a la portada y a "Siguiente Trabajo" (detalle móvil) */
+.a-whatsapp-fab.is-yielding {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Detalle móvil (MOBILE_GALLERY_QUERY): más pequeño y translúcido sobre las fotos */
+@media (max-width: 48em), (pointer: coarse) and (max-width: 64em) {
+    body:has(.p-work-detail) .a-whatsapp-fab {
+        right: 0.75rem;
+        width: 44px;
+        height: 44px;
+        background-color: color-mix(in srgb, var(--c-bg-raised) 72%, transparent);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+    }
+
+    body:has(.p-work-detail) .a-whatsapp-fab__icon {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+}
+
 @media (min-width: 64em) and (hover: hover) {
     .a-whatsapp-fab__tooltip {
         display: block;
