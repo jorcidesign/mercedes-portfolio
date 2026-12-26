@@ -3,6 +3,8 @@ import { prefersReducedMotion } from '@utils/motion';
 const OVERLAY_CLASS = 'global-transition-overlay';
 const EASE_LINE = 'cubic-bezier(0.76, 0, 0.24, 1)';
 const EASE_FADE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+const FADE_MS = 200;
+const LINE_MS = 300;
 
 /** White curtain with an expanding black line. Reused singleton, never duplicated. */
 export class TransitionManager {
@@ -34,7 +36,7 @@ export class TransitionManager {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      transition: `opacity 0.4s ${EASE_FADE}`,
+      transition: `opacity ${FADE_MS}ms ${EASE_FADE}`,
     });
 
     this.line = document.createElement('div');
@@ -42,7 +44,7 @@ export class TransitionManager {
       width: '0vw',
       height: '2px',
       backgroundColor: '#000000',
-      transition: `width 0.8s ${EASE_LINE}`,
+      transition: `width ${LINE_MS}ms ${EASE_LINE}`,
     });
 
     this.overlay.appendChild(this.line);
@@ -75,17 +77,17 @@ export class TransitionManager {
     this.overlay.style.pointerEvents = 'all';
     this.overlay.style.opacity = '1';
     this.line.style.width = '0vw';
-    await this.wait(400);
+    await this.wait(FADE_MS);
     this.line.style.width = '70vw';
   }
 
   async finishLoading(): Promise<void> {
     if (!this.isAnimating) return;
     this.line.style.width = '100vw';
-    await this.wait(400);
+    await this.wait(LINE_MS);
     this.overlay.style.opacity = '0';
     this.overlay.style.pointerEvents = 'none';
-    await this.wait(400);
+    await this.wait(FADE_MS);
     this.line.style.width = '0vw';
     this.isAnimating = false;
   }

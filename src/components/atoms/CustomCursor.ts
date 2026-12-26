@@ -1,5 +1,6 @@
 import { BasePage } from '../BasePage';
 import { prefersReducedMotion } from '@utils/motion';
+import { CONTENT_REPLACE_EVENT } from '@core/events';
 
 type CursorState = 'default' | 'link' | 'image' | 'button';
 
@@ -41,7 +42,9 @@ export class CustomCursor extends BasePage {
     document.addEventListener('mouseout', this.onMouseOut);
     document.addEventListener('mouseleave', this.onDocumentLeave);
     document.addEventListener('mouseenter', this.onDocumentEnter);
+    document.addEventListener(CONTENT_REPLACE_EVENT, this.resetState);
     this.addCleanup(() => {
+      document.removeEventListener(CONTENT_REPLACE_EVENT, this.resetState);
       window.removeEventListener('mousemove', this.onMouseMove);
       document.removeEventListener('mouseover', this.onMouseOver);
       document.removeEventListener('mouseout', this.onMouseOut);
@@ -92,6 +95,9 @@ export class CustomCursor extends BasePage {
       target.matches('.is-clickable, .is-image, .is-button');
     if (interactive) this.setState('default');
   };
+
+  /** The hovered element is gone after a page swap: no mouseout will fire. */
+  private resetState = (): void => this.setState('default');
 
   private setState(next: CursorState): void {
     if (this.state === next || !this.root) return;

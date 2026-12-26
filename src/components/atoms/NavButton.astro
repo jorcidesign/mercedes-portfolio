@@ -8,19 +8,21 @@ interface Props {
   id?: string;
   type?: 'button' | 'submit';
   ariaControls?: string;
+  /** Only header buttons follow the theme store. */
+  themeAware?: boolean;
 }
 
-const { text, variant = 'outline', href, id, type = 'button', ariaControls } = Astro.props;
+const { text, variant = 'outline', href, id, type = 'button', ariaControls, themeAware = false } = Astro.props;
 const classes = `a-nav-button a-nav-button--${variant} theme-dark`;
 ---
 
 {
   href ? (
-    <a href={href} id={id} class={classes} data-theme-aware>
+    <a href={href} id={id} class={classes} data-theme-aware={themeAware ? '' : undefined}>
       <span class="text-inner">{text}</span>
     </a>
   ) : (
-    <button type={type} id={id} class={classes} data-theme-aware aria-expanded={ariaControls ? 'false' : undefined} aria-controls={ariaControls}>
+    <button type={type} id={id} class={classes} data-theme-aware={themeAware ? '' : undefined} aria-expanded={ariaControls ? 'false' : undefined} aria-controls={ariaControls}>
       <span class="text-inner">{text}</span>
     </button>
   )

@@ -119,12 +119,14 @@
 }
 
 /* ─────────────────────────────────────────────────────────────
-   TEMAS GLOBALES
+   TEMAS
+   light = texto claro, sobre fondo oscuro
+   dark  = texto oscuro, sobre fondo claro
 ───────────────────────────────────────────────────────────── */
-.theme-light {
+.a-nav-button.theme-light {
     color: var(--c-white);
 }
 
-.theme-dark {
+.a-nav-button.theme-dark {
     color: var(--c-black);
 }

@@ -1,5 +1,9 @@
 import { BasePage } from '../BasePage';
 import { NAV_DRAWER_EVENT, NAV_DRAWER_TOGGLE } from './NavDrawer';
+import { setTheme } from '@stores/theme';
+
+/** Height of the top strip where the logo and MENÚ sit. */
+const HEADER_BAND_PX = 48;
 
 /** `<c-header>`: global header. Toggles the drawer and mirrors its state. */
 export class HeaderGlobal extends BasePage {
@@ -24,6 +28,31 @@ export class HeaderGlobal extends BasePage {
     this.addCleanup(() => {
       this.toggleButton?.removeEventListener('click', onToggle);
       document.removeEventListener(NAV_DRAWER_EVENT, onChange);
+    });
+
+    this.observeFooter();
+  }
+
+  /** Light foreground while the dark footer sits under the header, dark otherwise. */
+  private observeFooter(): void {
+    const footer = document.querySelector('.o-footer');
+    if (!footer) return;
+
+    let observer: IntersectionObserver | null = null;
+    const observe = (): void => {
+      observer?.disconnect();
+      const bottomMargin = Math.max(window.innerHeight - HEADER_BAND_PX, 0);
+      observer = new IntersectionObserver(
+        (entries) => setTheme(entries.some((entry) => entry.isIntersecting) ? 'light' : 'dark'),
+        { rootMargin: `0px 0px -${bottomMargin}px 0px` },
+      );
+      observer.observe(footer);
+    };
+    observe();
+    window.addEventListener('resize', observe);
+    this.addCleanup(() => {
+      window.removeEventListener('resize', observe);
+      observer?.disconnect();
     });
   }
 

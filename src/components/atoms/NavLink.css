@@ -74,16 +74,16 @@
 }
 
 /* ─────────────────────────────────────────────────────────────
-   TEMAS GLOBALES
-   light = sobre fondo claro  → texto negro
-   dark  = sobre fondo oscuro → texto blanco
+   TEMAS (solo enlaces del header)
+   light = texto claro, sobre fondo oscuro
+   dark  = texto oscuro, sobre fondo claro
 ───────────────────────────────────────────────────────────── */
-.theme-light {
-    color: var(--c-black);
+.a-nav-link.theme-light {
+    color: var(--c-white);
 }
 
-.theme-dark {
-    color: var(--c-white);
+.a-nav-link.theme-dark {
+    color: var(--c-black);
 }
 
 /* ─────────────────────────────────────────────────────────────

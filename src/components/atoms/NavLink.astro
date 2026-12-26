@@ -15,7 +15,9 @@ const { text, href = '#', variant = 'basic', forceTheme, target } = Astro.props;
 const isExternal = /^(https?:|mailto:|tel:)/.test(href);
 const targetAttr = target ?? (isExternal ? '_blank' : undefined);
 const rel = targetAttr === '_blank' ? 'noopener noreferrer' : undefined;
-const theme = forceTheme ?? 'dark';
+// Only header links follow the theme store; footer/drawer links inherit their surface colour.
+const themeAware = variant === 'stacked' && !forceTheme;
+const theme = forceTheme ?? (themeAware ? 'dark' : null);
 const active = !isExternal && href !== '#' && normalizePath(href) === normalizePath(Astro.url.pathname);
 ---
 
@@ -23,8 +25,8 @@ const active = !isExternal && href !== '#' && normalizePath(href) === normalizeP
   href={href}
   target={targetAttr}
   rel={rel}
-  class:list={['a-nav-link', `a-nav-link--${variant}`, `theme-${theme}`, { 'is-active': active }]}
-  data-theme-aware={forceTheme ? undefined : ''}
+  class:list={['a-nav-link', `a-nav-link--${variant}`, theme && `theme-${theme}`, { 'is-active': active }]}
+  data-theme-aware={themeAware ? '' : undefined}
   data-nav-href={isExternal ? undefined : href}
   aria-current={active ? 'page' : undefined}
 >

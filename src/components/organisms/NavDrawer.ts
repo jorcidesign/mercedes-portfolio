@@ -36,7 +36,9 @@ export class NavDrawer extends BasePage {
   open(): void {
     if (this.isOpen || !this.panel) return;
     this.isOpen = true;
+    this.panel.removeAttribute('inert');
     this.panel.classList.add('is-open');
+    this.panel.querySelector('a')?.focus({ preventScroll: true });
     scroll.lock();
     // Delay so the opening click does not count as an outside click.
     window.setTimeout(() => {
@@ -50,7 +52,10 @@ export class NavDrawer extends BasePage {
   close(): void {
     if (!this.isOpen) return;
     this.isOpen = false;
+    const hadFocus = this.panel?.contains(document.activeElement) ?? false;
     this.panel?.classList.remove('is-open');
+    this.panel?.setAttribute('inert', '');
+    if (hadFocus) document.getElementById('menu-toggle')?.focus({ preventScroll: true });
     scroll.unlock();
     document.removeEventListener('click', this.onOutsideClick);
     document.removeEventListener('keydown', this.onKeyDown);
