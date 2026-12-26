@@ -1,0 +1,38 @@
+---
+import './NavDrawer.css';
+import SplitMenuLink from '@components/atoms/SplitMenuLink.astro';
+import NavLink from '@components/atoms/NavLink.astro';
+import { getEntry } from 'astro:content';
+
+const mainMenu = [
+  { text: 'INICIO', href: '/' },
+  { text: 'PORTAFOLIO', href: '/work' },
+  { text: 'SERVICIOS', href: '/services' },
+  { text: 'SOBRE MÍ', href: '/about' },
+  { text: 'CONTACTO', href: '/contact' },
+];
+
+const social = await getEntry('site', 'social');
+const socials = social && 'items' in social.data ? [...social.data.items].sort((a, b) => a.order - b.order) : [];
+---
+
+<c-nav-drawer>
+  <aside class="o-nav-drawer" id="nav-drawer" aria-label="Menú">
+    <nav class="o-nav-drawer__nav">
+      <ul class="o-nav-drawer__list">
+        {mainMenu.map((item) => (
+          <li class="o-nav-drawer__item"><SplitMenuLink text={item.text} href={item.href} /></li>
+        ))}
+      </ul>
+    </nav>
+
+    <footer class="o-nav-drawer__footer">
+      <span class="o-nav-drawer__footer-label">REDES SOCIALES:</span>
+      <div class="o-nav-drawer__socials" id="drawer-socials-slot">
+        {socials.map((s) => (
+          <div class="o-nav-drawer__social-item-wrapper"><NavLink text={s.name} href={s.url} variant="basic" /></div>
+        ))}
+      </div>
+    </footer>
+  </aside>
+</c-nav-drawer>

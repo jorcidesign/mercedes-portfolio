@@ -1,14 +1,18 @@
 ---
 import Layout from '@layouts/Layout.astro';
+import ResponsiveImage from '@components/atoms/ResponsiveImage.astro';
 import { getCollection } from 'astro:content';
 
 const works = await getCollection('works');
+const first = works[0];
 ---
 
 <Layout>
   <h1>Mercedes Astorima</h1>
-  <p>Lote 2 — {works.length} trabajos cargados.</p>
-  <ul>
-    {works.map((w) => <li>{w.data.title}</li>)}
-  </ul>
+  <p>Lote 3A — {works.length} trabajos cargados.</p>
+  {first && (
+    <div style="max-width: 360px">
+      <ResponsiveImage src={first.data.imageUrl} alt={first.data.imageAlt} eager parallax="vertical" hoverZoom />
+    </div>
+  )}
 </Layout>

@@ -1,0 +1,74 @@
+---
+import './ResponsiveImage.css';
+import { getCloudinaryLqipUrl, getCloudinarySrcSet, getCloudinaryUrl } from '@utils/cloudinary';
+
+interface Props {
+  src: string;
+  alt: string;
+  aspectRatio?: string;
+  sizes?: string;
+  widths?: number[];
+  eager?: boolean;
+  hoverZoom?: boolean;
+  parallax?: 'vertical' | 'horizontal' | 'none';
+  class?: string;
+  imgClass?: string;
+  objectFit?: 'cover' | 'contain';
+  objectPosition?: string;
+  id?: string;
+  slotId?: string;
+}
+
+const {
+  src,
+  alt,
+  aspectRatio = '4 / 5',
+  sizes = '(min-width: 64em) 50vw, 100vw',
+  widths = [480, 768, 1200, 1600],
+  eager = false,
+  hoverZoom = false,
+  parallax = 'none',
+  class: className,
+  imgClass,
+  objectFit = 'cover',
+  objectPosition,
+  id,
+  slotId,
+} = Astro.props;
+
+const largest = widths.length > 0 ? Math.max(...widths) : 1200;
+const baseSrc = getCloudinaryUrl(src, { width: Math.min(largest, 1200) });
+const srcset = getCloudinarySrcSet(src, widths) || undefined;
+const lqip = getCloudinaryLqipUrl(src);
+const hasLqip = lqip !== src;
+const frameStyle = [
+  `aspect-ratio: ${aspectRatio}`,
+  hasLqip ? `background-image: url('${lqip}')` : '',
+].filter(Boolean).join('; ');
+const imgStyle = [`object-fit: ${objectFit}`, objectPosition ? `object-position: ${objectPosition}` : '']
+  .filter(Boolean)
+  .join('; ');
+---
+
+<c-image
+  id={id}
+  class:list={['a-image-reveal', { 'a-image-reveal--hover': hoverZoom }, className]}
+  data-parallax={parallax}
+>
+  <div class="a-image-reveal__frame" style={frameStyle} data-slot-id={slotId}>
+    <div class="a-image-reveal__parallax">
+      <img
+        class:list={['a-image-reveal__img', imgClass]}
+        src={baseSrc}
+        srcset={srcset}
+        sizes={srcset ? sizes : undefined}
+        alt={alt}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchpriority={eager ? 'high' : undefined}
+        style={imgStyle}
+      />
+    </div>
+    <span class="a-image-reveal__skeleton" aria-hidden="true"></span>
+  </div>
+</c-image>

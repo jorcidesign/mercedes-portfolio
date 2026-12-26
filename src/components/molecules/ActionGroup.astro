@@ -1,0 +1,13 @@
+---
+import './ActionGroup.css';
+import NavButton from '@components/atoms/NavButton.astro';
+---
+
+<div class="m-action-group">
+  <div class="m-action-group__wrapper m-action-group__wrapper--hide-mobile" id="action-talk-slot">
+    <NavButton text="HABLEMOS" variant="outline" href="/contact" />
+  </div>
+  <div class="m-action-group__wrapper" id="action-menu-slot">
+    <NavButton text="MENÚ" variant="outline" id="menu-toggle" ariaControls="nav-drawer" />
+  </div>
+</div>

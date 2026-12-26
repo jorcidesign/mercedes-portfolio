@@ -1,0 +1,26 @@
+---
+import './NavStackedList.css';
+import NavLink from '@components/atoms/NavLink.astro';
+
+interface Props {
+  links?: { text: string; href: string }[];
+}
+
+const {
+  links = [
+    { text: 'PORTAFOLIO', href: '/work' },
+    { text: 'SERVICIOS', href: '/services' },
+    { text: 'SOBRE MÍ', href: '/about' },
+  ],
+} = Astro.props;
+---
+
+<nav class="m-nav-stacked" aria-label="Navegación principal">
+  <ul class="m-nav-stacked__list">
+    {links.map((link) => (
+      <li class="m-nav-stacked__item">
+        <NavLink text={link.text} href={link.href} variant="stacked" />
+      </li>
+    ))}
+  </ul>
+</nav>

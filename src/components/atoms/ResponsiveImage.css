@@ -1,0 +1,120 @@
+/* ============================================
+   RESPONSIVE IMAGE — skeleton + LQIP + parallax
+   ============================================ */
+
+c-image.a-image-reveal {
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+
+/* Marco: aspect-ratio reservado (anti-CLS) + LQIP como fondo */
+.a-image-reveal__frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--c-bg-raised);
+    background-size: cover;
+    background-position: center;
+}
+
+.a-image-reveal__parallax {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+    transition: none;
+}
+
+.a-image-reveal__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    transition: opacity var(--dur-slower) cubic-bezier(0.16, 1, 0.3, 1),
+        transform var(--dur-slower) cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
+}
+
+/* Sin JS la imagen es siempre visible; con JS aparece al cargar. */
+.js c-image:not(.is-loaded) .a-image-reveal__img {
+    opacity: 0;
+}
+
+/* Skeleton shimmer editorial */
+.a-image-reveal__skeleton {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        100deg,
+        var(--c-bg-raised) 0%,
+        var(--c-bg-subtle) 40%,
+        rgba(201, 168, 124, 0.14) 50%,
+        var(--c-bg-subtle) 60%,
+        var(--c-bg-raised) 100%
+    );
+    background-size: 220% 100%;
+    animation: a-image-shimmer 1.8s cubic-bezier(0.645, 0.045, 0.355, 1) infinite;
+    opacity: 0.85;
+    transition: opacity var(--dur-slow) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+c-image.is-loaded .a-image-reveal__skeleton {
+    opacity: 0;
+    animation: none;
+}
+
+
+@keyframes a-image-shimmer {
+    0% { background-position: 120% 0; }
+    100% { background-position: -120% 0; }
+}
+
+.a-image-reveal--hover {
+    cursor: pointer;
+}
+
+/* Colchón de parallax: la imagen se escala y el marco recorta */
+c-image[data-parallax="vertical"] .a-image-reveal__img,
+c-image[data-parallax="horizontal"] .a-image-reveal__img {
+    transform: scale(1.2);
+}
+
+.a-image-reveal--hover[data-parallax="vertical"]:hover .a-image-reveal__img,
+.a-image-reveal--hover[data-parallax="horizontal"]:hover .a-image-reveal__img {
+    transform: scale(1.25);
+}
+
+c-image[data-parallax="none"] .a-image-reveal__img {
+    transform: scale(1);
+}
+
+.a-image-reveal--hover[data-parallax="none"]:hover .a-image-reveal__img {
+    transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .a-image-reveal__skeleton {
+        animation: none;
+    }
+
+    .a-image-reveal__img,
+    .a-image-reveal__skeleton {
+        transition: none;
+    }
+
+    c-image .a-image-reveal__img,
+    c-image[data-parallax] .a-image-reveal__img,
+    .a-image-reveal--hover:hover .a-image-reveal__img {
+        transform: none !important;
+    }
+
+    .a-image-reveal__parallax {
+        transform: none !important;
+    }
+}
+
+html:not(.js) .a-image-reveal__skeleton {
+    display: none;
+}

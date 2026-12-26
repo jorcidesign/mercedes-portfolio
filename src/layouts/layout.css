@@ -1,0 +1,40 @@
+/* Shell global: custom elements transparentes al layout + página y footer. */
+c-header,
+c-nav-drawer,
+c-cursor {
+    display: contents;
+}
+
+.l-page {
+    position: relative;
+    z-index: var(--z-main, 20);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--c-white, #ffffff);
+}
+
+#swup {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.l-footer-slot {
+    width: 100%;
+}
+
+html[data-footer='hidden'] .l-footer-slot {
+    display: none;
+}
+
+/* Transición base para Swup (la cortina real la gestiona TransitionManager) */
+.transition-fade {
+    transition: opacity var(--dur-base) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .transition-fade {
+        transition: none;
+    }
+}

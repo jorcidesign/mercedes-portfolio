@@ -1,0 +1,28 @@
+---
+import './HeaderGlobal.css';
+import NavStackedList from '@components/molecules/NavStackedList.astro';
+import ActionGroup from '@components/molecules/ActionGroup.astro';
+import LogoIsotype from '@components/atoms/LogoIsotype.astro';
+---
+
+<c-header>
+  <header class="o-header-global" id="main-header">
+    <div class="o-header-global__outer">
+      <div class="o-header-global__inner">
+        <div class="o-header-global__grid">
+          <div class="o-header-global__col o-header-global__col--left">
+            <div id="header-nav-list-slot"><NavStackedList /></div>
+          </div>
+          <div class="o-header-global__col o-header-global__col--center">
+            <div id="header-logo-slot"><LogoIsotype /></div>
+          </div>
+          <div class="o-header-global__col o-header-global__col--right">
+            <div class="o-header-global__action-push">
+              <div id="header-action-slot"><ActionGroup /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+</c-header>

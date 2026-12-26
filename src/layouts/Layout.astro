@@ -1,25 +1,35 @@
 ---
 import '@styles/main.css';
+import './layout.css';
+import { getCloudinaryUrl } from '@utils/cloudinary';
+import HeaderGlobal from '@components/organisms/HeaderGlobal.astro';
+import NavDrawer from '@components/organisms/NavDrawer.astro';
+import Footer from '@components/organisms/Footer.astro';
+import CustomCursor from '@components/atoms/CustomCursor.astro';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
   type?: 'website' | 'article';
+  /** Set to false on pages that hide the footer (e.g. /work/:slug). */
+  footer?: boolean;
 }
 
 const {
   title = 'Mercedes Astorima | Maquillaje Profesional y Estilismo',
   description = 'Portafolio oficial de Mercedes Astorima. Especialista en maquillaje social, de novias, editorial y estilismo en Lima, Perú.',
-  image = 'https://res.cloudinary.com/dhlkqt62w/image/upload/f_auto,q_auto,w_1200/v1776089012/IMG_3315_ypkvsk.jpg',
+  image = 'https://res.cloudinary.com/dhlkqt62w/image/upload/v1776089012/IMG_3315_ypkvsk.jpg',
   type = 'website',
+  footer = true,
 } = Astro.props;
 
+const ogImage = getCloudinaryUrl(image, { width: 1200 });
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="dark" data-footer={footer ? 'visible' : 'hidden'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -33,14 +43,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta property="og:site_name" content="Mercedes Astorima" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={ogImage} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="es_PE" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image" content={ogImage} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -49,12 +59,39 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&display=swap"
     />
 
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <noscript>
+      <style>
+        .o-header-global {
+          opacity: 1;
+          transform: none;
+        }
+      </style>
+    </noscript>
+
     <slot name="jsonld" />
     <slot name="head" />
   </head>
   <body>
-    <main id="swup" class="transition-fade">
-      <slot />
-    </main>
+    <HeaderGlobal />
+    <NavDrawer />
+
+    <div class="l-page">
+      <main id="swup" class="transition-fade">
+        <slot />
+      </main>
+      <div class="l-footer-slot" id="layout-footer-slot">
+        <Footer />
+      </div>
+    </div>
+
+    <CustomCursor />
+
+    <script>
+      import { initApp } from '@core/app';
+      initApp();
+    </script>
   </body>
 </html>

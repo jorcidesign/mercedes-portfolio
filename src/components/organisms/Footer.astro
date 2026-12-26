@@ -1,0 +1,65 @@
+---
+import './Footer.css';
+import NavLink from '@components/atoms/NavLink.astro';
+import { getEntry } from 'astro:content';
+
+const menuItems = [
+  { text: 'Portafolio', href: '/work' },
+  { text: 'Servicios', href: '/services' },
+  { text: 'Sobre mí', href: '/about' },
+  { text: 'Contacto', href: '/contact' },
+];
+
+const footerEntry = await getEntry('site', 'footer');
+const socialEntry = await getEntry('site', 'social');
+const footer = footerEntry && 'visionText' in footerEntry.data ? footerEntry.data : null;
+const socials = socialEntry && 'items' in socialEntry.data ? [...socialEntry.data.items].sort((a, b) => a.order - b.order) : [];
+---
+
+<footer class="o-footer">
+  <div class="o-footer__wrapper">
+    <div class="o-footer__top">
+      <div class="o-footer__col-vision">
+        <h2 class="o-footer__vision-text" id="footer-vision-text">{footer?.visionText}</h2>
+      </div>
+      <div class="o-footer__col-empty"></div>
+      <div class="o-footer__col-menu">
+        <nav class="o-footer__nav" aria-label="Pie de página">
+          {menuItems.map((item) => (
+            <div class="o-footer__link-item"><NavLink text={item.text} href={item.href} variant="basic" /></div>
+          ))}
+        </nav>
+      </div>
+    </div>
+
+    <div class="o-footer__divider"></div>
+
+    <div class="o-footer__bottom">
+      <div class="o-footer__info-group">
+        <h3 class="o-footer__label">DIRECCIÓN</h3>
+        <p class="o-footer__text" id="footer-address-text" set:html={footer?.address} />
+      </div>
+
+      <div class="o-footer__info-group">
+        <h3 class="o-footer__label">CONTACTO</h3>
+        <p class="o-footer__text">
+          {footer && <a href={`mailto:${footer.email}`} class="o-footer__link" id="footer-email-link">{footer.email}</a>}<br />
+          {footer && <a href={`tel:${footer.phone.replace(/\s+/g, '')}`} class="o-footer__link" id="footer-phone-link">{footer.phone}</a>}
+        </p>
+      </div>
+
+      <div class="o-footer__info-group">
+        <h3 class="o-footer__label">REDES SOCIALES</h3>
+        <nav class="o-footer__social-nav" id="footer-socials-container" aria-label="Redes sociales">
+          {socials.map((s) => (
+            <div class="o-footer__link-item"><NavLink text={s.name} href={s.url} variant="basic" /></div>
+          ))}
+        </nav>
+      </div>
+    </div>
+
+    <div class="o-footer__copyright">
+      <p>© MERCEDES ASTORIMA 2026. SITIO BY ASTOSTUDIOS.CO INSPIRADO EN EVAGHER - BURUNDANGA STUDIOS</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,26 @@
+---
+import './NavButton.css';
+
+interface Props {
+  text: string;
+  variant?: 'outline' | 'bracket';
+  href?: string;
+  id?: string;
+  ariaControls?: string;
+}
+
+const { text, variant = 'outline', href, id, ariaControls } = Astro.props;
+const classes = `a-nav-button a-nav-button--${variant} theme-dark`;
+---
+
+{
+  href ? (
+    <a href={href} id={id} class={classes} data-theme-aware>
+      <span class="text-inner">{text}</span>
+    </a>
+  ) : (
+    <button type="button" id={id} class={classes} data-theme-aware aria-expanded="false" aria-controls={ariaControls}>
+      <span class="text-inner">{text}</span>
+    </button>
+  )
+}
