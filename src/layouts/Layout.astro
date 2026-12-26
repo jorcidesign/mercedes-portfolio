@@ -25,7 +25,7 @@ const {
   footer = true,
 } = Astro.props;
 
-const ogImage = getCloudinaryUrl(image, { width: 1200 });
+const ogImage = getCloudinaryUrl(image, { width: 1200, height: 630, crop: 'fill', gravity: 'auto' });
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 

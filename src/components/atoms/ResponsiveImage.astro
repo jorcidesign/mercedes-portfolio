@@ -1,13 +1,20 @@
 ---
 import './ResponsiveImage.css';
-import { getCloudinaryLqipUrl, getCloudinarySrcSet, getCloudinaryUrl } from '@utils/cloudinary';
+import { CLOUDINARY_WIDTHS, getCloudinaryLqipUrl, getCloudinarySrcSet, getCloudinaryUrl } from '@utils/cloudinary';
+import { getImageSize } from '@utils/imageSize';
 
 interface Props {
   src: string;
   alt: string;
+  /** Frame ratio without server crop. Ignored when `crop` is set. */
   aspectRatio?: string;
+  /** Ratio cropped on the server (and reserved in the frame), e.g. "4 / 5". */
+  crop?: string;
   sizes?: string;
   widths?: number[];
+  /** LCP image: eager, fetchpriority="high" and no fade-in. */
+  priority?: boolean;
+  /** Load immediately, without raising its priority. */
   eager?: boolean;
   hoverZoom?: boolean;
   parallax?: 'vertical' | 'horizontal' | 'none';
@@ -17,16 +24,16 @@ interface Props {
   objectPosition?: string;
   id?: string;
   slotId?: string;
-  /** Replaces aspectRatio with the real one once the image loads (gallery tracks). */
-  adaptive?: boolean;
 }
 
 const {
   src,
   alt,
-  aspectRatio = '4 / 5',
+  aspectRatio,
+  crop,
   sizes = '(min-width: 64em) 50vw, 100vw',
-  widths = [480, 768, 1200, 1600],
+  widths = CLOUDINARY_WIDTHS,
+  priority = false,
   eager = false,
   hoverZoom = false,
   parallax = 'none',
@@ -36,16 +43,27 @@ const {
   objectPosition,
   id,
   slotId,
-  adaptive = false,
 } = Astro.props;
 
-const largest = widths.length > 0 ? Math.max(...widths) : 1200;
-const baseSrc = getCloudinaryUrl(src, { width: Math.min(largest, 1200) });
-const srcset = getCloudinarySrcSet(src, widths) || undefined;
-const lqip = getCloudinaryLqipUrl(src);
+// Without an explicit ratio, reserve the natural proportion of the image.
+const fixedRatio = crop ?? aspectRatio;
+let ratio = fixedRatio;
+let width = 1000;
+let height = 1000;
+if (fixedRatio) {
+  const [w = 4, h = 5] = fixedRatio.split('/').map(Number);
+  height = Math.round((width * h) / w);
+} else {
+  ({ width, height } = await getImageSize(src));
+  ratio = `${width} / ${height}`;
+}
+
+const baseSrc = getCloudinaryUrl(src, { width: 960, aspectRatio: crop });
+const srcset = getCloudinarySrcSet(src, widths, { aspectRatio: crop }) || undefined;
+const lqip = getCloudinaryLqipUrl(src, crop);
 const hasLqip = lqip !== src;
 const frameStyle = [
-  `aspect-ratio: ${aspectRatio}`,
+  `aspect-ratio: ${ratio}`,
   hasLqip ? `background-image: url('${lqip}')` : '',
 ].filter(Boolean).join('; ');
 const imgStyle = [`object-fit: ${objectFit}`, objectPosition ? `object-position: ${objectPosition}` : '']
@@ -57,7 +75,7 @@ const imgStyle = [`object-fit: ${objectFit}`, objectPosition ? `object-position:
   id={id}
   class:list={['a-image-reveal', { 'a-image-reveal--hover': hoverZoom }, className]}
   data-parallax={parallax}
-  data-adaptive={adaptive ? '' : undefined}
+  data-priority={priority ? '' : undefined}
 >
   <div class="a-image-reveal__frame" style={frameStyle} data-slot-id={slotId}>
     <div class="a-image-reveal__parallax">
@@ -67,9 +85,11 @@ const imgStyle = [`object-fit: ${objectFit}`, objectPosition ? `object-position:
         srcset={srcset}
         sizes={srcset ? sizes : undefined}
         alt={alt}
-        loading={eager ? 'eager' : 'lazy'}
+        width={width}
+        height={height}
+        loading={priority || eager ? 'eager' : 'lazy'}
         decoding="async"
-        fetchpriority={eager ? 'high' : undefined}
+        fetchpriority={priority ? 'high' : undefined}
         style={imgStyle}
       />
     </div>

@@ -14,7 +14,7 @@ c-image.a-image-reveal {
     display: block;
     width: 100%;
     overflow: hidden;
-    background-color: var(--c-bg-raised);
+    background-color: #ececec;
     background-size: cover;
     background-position: center;
 }
@@ -37,27 +37,34 @@ c-image.a-image-reveal {
 }
 
 /* Sin JS la imagen es siempre visible; con JS aparece al cargar. */
-.js c-image:not(.is-loaded) .a-image-reveal__img {
+.js c-image:not(.is-loaded):not([data-priority]) .a-image-reveal__img {
     opacity: 0;
 }
 
-/* Skeleton shimmer editorial */
+/* Skeleton translúcido: un brillo claro que deja ver el LQIP */
 .a-image-reveal__skeleton {
     position: absolute;
     inset: 0;
     pointer-events: none;
     background: linear-gradient(
         100deg,
-        var(--c-bg-raised) 0%,
-        var(--c-bg-subtle) 40%,
-        rgba(201, 168, 124, 0.14) 50%,
-        var(--c-bg-subtle) 60%,
-        var(--c-bg-raised) 100%
+        rgba(255, 255, 255, 0) 30%,
+        rgba(255, 255, 255, 0.45) 50%,
+        rgba(255, 255, 255, 0) 70%
     );
     background-size: 220% 100%;
+    background-repeat: no-repeat;
     animation: a-image-shimmer 1.8s cubic-bezier(0.645, 0.045, 0.355, 1) infinite;
-    opacity: 0.85;
     transition: opacity var(--dur-slow) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* La imagen LCP no lleva fundido ni velo */
+c-image[data-priority] .a-image-reveal__img {
+    transition: none;
+}
+
+c-image[data-priority] .a-image-reveal__skeleton {
+    display: none;
 }
 
 c-image.is-loaded .a-image-reveal__skeleton {

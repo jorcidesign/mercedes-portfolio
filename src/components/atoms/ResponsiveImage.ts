@@ -24,14 +24,8 @@ export class ResponsiveImage extends BasePage {
       this.classList.add('is-loaded');
       return;
     }
-    const done = (): void => {
-      // naturalWidth === 0 means a failed load: still drop the skeleton.
-      if ('adaptive' in this.dataset && img.naturalWidth > 0 && img.naturalHeight > 0) {
-        const frame = this.querySelector<HTMLElement>('.a-image-reveal__frame');
-        if (frame) frame.style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
-      }
-      this.classList.add('is-loaded');
-    };
+    // Runs on load or error, so a failed image never keeps its skeleton.
+    const done = (): void => this.classList.add('is-loaded');
 
     if (img.complete) {
       done();
