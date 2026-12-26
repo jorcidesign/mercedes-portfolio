@@ -1,19 +1,35 @@
 ---
 import './ServiceStack.css';
 import ServiceCard from '@components/molecules/ServiceCard.astro';
-import type { ServiceEntry } from '@utils/content';
+import { getFooterData, type ServiceEntry } from '@utils/content';
 
 interface Props {
   services: ServiceEntry[];
 }
 
 const { services } = Astro.props;
+const footer = await getFooterData();
 ---
 
 <c-service-stack>
   <section class="o-service-stack">
+    <nav class="o-service-stack__index" aria-label="Índice de servicios">
+      <ul class="o-service-stack__index-list">
+        {services.map((service, index) => (
+          <li>
+            <a class="o-service-stack__index-link" href={`#service-card-${service.data.id}`} data-no-swup>
+              <span class="o-service-stack__index-num">{String(index + 1).padStart(2, '0')}</span>
+              {service.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
     <div class="o-service-stack__wrapper">
-      {services.map((service, index) => <ServiceCard service={service} index={index} priority={index === 0} />)}
+      {services.map((service, index) => (
+        <ServiceCard service={service} index={index} total={services.length} phone={footer?.phone} priority={index === 0} />
+      ))}
     </div>
   </section>
 </c-service-stack>

@@ -3,23 +3,27 @@ import './ServiceCard.css';
 import ResponsiveImage from '@components/atoms/ResponsiveImage.astro';
 import NavButton from '@components/atoms/NavButton.astro';
 import type { ServiceEntry } from '@utils/content';
+import { buildWhatsAppUrl } from '@utils/whatsapp';
 
 interface Props {
   service: ServiceEntry;
   index: number;
+  total: number;
+  phone?: string | undefined;
   /** LCP card. */
   priority?: boolean;
 }
 
-const { service, index, priority = false } = Astro.props;
+const { service, index, total, phone, priority = false } = Astro.props;
 const { id, title, description, features, price, imageUrl, imageAlt } = service.data;
-const formattedIndex = String(index + 1).padStart(2, '0');
+const pad = (value: number): string => String(value).padStart(2, '0');
+const whatsappMessage = `Hola Mercedes, quisiera cotizar «${title}» (${price}). ¿Tienes disponibilidad?`;
 ---
 
 <article class="m-service-card" id={`service-card-${id}`}>
   <header class="m-service-card__header">
     <h2 class="m-service-card__title">{title}</h2>
-    <span class="m-service-card__index">{formattedIndex}</span>
+    <span class="m-service-card__index">{pad(index + 1)}<span class="m-service-card__total"> / {pad(total)}</span></span>
   </header>
 
   <div class="m-service-card__body">
@@ -31,10 +35,16 @@ const formattedIndex = String(index + 1).padStart(2, '0');
         </ul>
       </div>
 
+      {phone && (
+        <a class="m-service-card__whatsapp" href={buildWhatsAppUrl(phone, whatsappMessage)} target="_blank" rel="noopener noreferrer">
+          Cotizar por WhatsApp ↗
+        </a>
+      )}
+
       <div class="m-service-card__action-block">
         <span class="m-service-card__price">{price}</span>
         <div class="m-service-card__btn-wrapper">
-          <NavButton text="SOLICITAR" variant="bracket" href="/contact" />
+          <NavButton text="SOLICITAR" variant="bracket" href={`/contact?service=${service.id}`} />
         </div>
       </div>
     </div>

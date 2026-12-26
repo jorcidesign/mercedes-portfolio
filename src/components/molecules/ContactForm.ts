@@ -1,4 +1,6 @@
 import { BasePage } from '../BasePage';
+import { CONTACT_SERVICE_CHANGE_EVENT, type ContactServiceChangeDetail } from '@core/events';
+import { buildWhatsAppUrl } from '@utils/whatsapp';
 
 const ENDPOINT = 'https://api.web3forms.com/submit';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -31,10 +33,79 @@ export class ContactForm extends BasePage {
     };
     phone?.addEventListener('input', onPhoneInput);
 
+    const onSelection = (): void => this.syncSelection(form);
+    const onInput = (): void => this.syncWhatsApp(form);
+    form.addEventListener('change', onSelection);
+    form.addEventListener('input', onInput);
+
+    const eventDate = form.querySelector<HTMLInputElement>('input[type="date"]');
+    if (eventDate) eventDate.min = new Date().toLocaleDateString('en-CA');
+    this.preselect(form);
+
     this.addCleanup(() => {
+      form.removeEventListener('change', onSelection);
+      form.removeEventListener('input', onInput);
       form.removeEventListener('submit', onSubmit);
       phone?.removeEventListener('input', onPhoneInput);
     });
+  }
+
+  /** Checks the chip named in `/contact?service=<slug>`. */
+  private preselect(form: HTMLFormElement): void {
+    const requested = new URLSearchParams(window.location.search).get('service');
+    const radios = form.querySelectorAll<HTMLInputElement>('input[name="service"]');
+    radios.forEach((radio) => {
+      if (radio.value === requested) radio.checked = true;
+    });
+    this.syncSelection(form);
+  }
+
+  private selected(form: HTMLFormElement): HTMLInputElement | null {
+    return form.querySelector<HTMLInputElement>('input[name="service"]:checked');
+  }
+
+  /** Summary card, conditional fields and e-mail subject follow the chosen service. */
+  private syncSelection(form: HTMLFormElement): void {
+    const choice = this.selected(form);
+    form.querySelectorAll<HTMLElement>('[data-summary]').forEach((card) => {
+      card.classList.toggle('is-active', card.dataset.summary === choice?.value);
+    });
+    form.querySelectorAll<HTMLFieldSetElement>('[data-fields]').forEach((group) => {
+      const active = group.dataset.fields === choice?.dataset.kind;
+      group.classList.toggle('is-active', active);
+      group.disabled = !active; // hidden fields are never submitted
+    });
+    const subject = form.querySelector<HTMLInputElement>('input[name="subject"]');
+    if (subject) subject.value = choice ? `${SUBJECT} (${choice.dataset.title})` : SUBJECT;
+    this.syncWhatsApp(form);
+  }
+
+  /** Rebuilds the WhatsApp link from what has been typed and shares it with the FAB. */
+  private syncWhatsApp(form: HTMLFormElement): void {
+    const name = this.field(form, 'name');
+    const service = this.selected(form)?.dataset.title ?? '';
+    const date = this.field(form, 'event_date');
+    const district = this.field(form, 'district');
+    const level = this.field(form, 'level');
+    const message = this.field(form, 'message');
+
+    const parts = [
+      name && `soy ${name}.`,
+      service && `Me interesa: ${service}.`,
+      date && `Fecha estimada: ${date.split('-').reverse().join('/')}.`,
+      district && `Lugar: ${district}.`,
+      level && `Nivel: ${level}.`,
+      message,
+    ].filter(Boolean);
+    const text = parts.length > 0 ? ['Hola Mercedes.', ...parts.map((part) => part && part.charAt(0).toUpperCase() + part.slice(1))].join(' ') : '';
+
+    const link = form.querySelector<HTMLAnchorElement>('[data-whatsapp]');
+    if (link?.dataset.whatsapp) {
+      link.href = buildWhatsAppUrl(link.dataset.whatsapp, text || 'Hola Mercedes, quisiera hacerte una consulta.');
+    }
+    document.dispatchEvent(
+      new CustomEvent<ContactServiceChangeDetail>(CONTACT_SERVICE_CHANGE_EVENT, { detail: { message: text } }),
+    );
   }
 
   private field(form: HTMLFormElement, name: string): string {
@@ -107,7 +178,11 @@ export class ContactForm extends BasePage {
           email,
           telefono: phone,
           mensaje: message,
-          subject: SUBJECT,
+          servicio: this.selected(form)?.dataset.title ?? '',
+          fecha_evento: this.field(form, 'event_date'),
+          distrito: this.field(form, 'district'),
+          nivel: this.field(form, 'level'),
+          subject: this.field(form, 'subject') || SUBJECT,
           botcheck: form.querySelector<HTMLInputElement>('[name="botcheck"]')?.checked ? 'true' : '',
         }),
       });

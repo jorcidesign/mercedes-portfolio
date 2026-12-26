@@ -49,8 +49,6 @@
     font-weight: 300;
     color: rgba(0, 0, 0, 0.25);
     margin: 0;
-    display: none;
-    /* Solo visible en desktop */
     flex-shrink: 0;
 }
 
@@ -232,5 +230,36 @@
 
     .m-service-card__desc {
         font-size: 1.75rem;
+    }
+}
+
+.m-service-card__total {
+    font-size: 0.35em;
+    letter-spacing: var(--ls-wide);
+}
+
+.m-service-card__whatsapp {
+    align-self: flex-start;
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    font-weight: var(--fw-medium);
+    letter-spacing: var(--ls-wide);
+    text-transform: uppercase;
+    color: var(--c-black);
+    border-bottom: 1px solid var(--c-accent);
+}
+
+.m-service-card__whatsapp:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 63.99em) {
+    .m-service-card__index {
+        font-size: 1.5rem;
+    }
+
+    .m-service-card__total {
+        font-size: 0.6em;
     }
 }

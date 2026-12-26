@@ -2,6 +2,23 @@
 import './ContactForm.css';
 import InputField from '@components/atoms/InputField.astro';
 import NavButton from '@components/atoms/NavButton.astro';
+import type { ServiceEntry } from '@utils/content';
+import { buildWhatsAppUrl } from '@utils/whatsapp';
+
+interface Props {
+  services: ServiceEntry[];
+  phone?: string | undefined;
+}
+
+const { services, phone } = Astro.props;
+// Classes ask for a level; make-up services ask for the event date and place.
+const kindOf = (id: string): 'class' | 'makeup' => (id.startsWith('clases') ? 'class' : 'makeup');
+const firstSentence = (text: string): string => text.split('. ')[0]?.replace(/\.?$/, '.') ?? text;
+const chips = [
+  ...services.map((service) => ({ value: service.id, label: service.data.title, kind: kindOf(service.id) })),
+  { value: 'otro', label: 'Editorial / Otro', kind: 'other' },
+];
+const levels = ['Principiante', 'Intermedio', 'Automaquillaje grupal'];
 
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
 ---
@@ -18,6 +35,53 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
       <input type="hidden" name="subject" value="¡Nuevo mensaje desde el Portafolio de Maquillaje!" />
       <input type="checkbox" name="botcheck" class="m-contact-form__honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
+      <fieldset class="m-contact-form__services">
+        <legend class="m-contact-form__legend">Servicio</legend>
+        <div class="m-contact-form__chips">
+          {chips.map((chip) => (
+            <label class="m-contact-form__chip">
+              <input type="radio" name="service" value={chip.value} data-kind={chip.kind} data-title={chip.label} />
+              <span>{chip.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div aria-live="polite">
+        {services.map((service) => (
+          <div class="m-contact-form__summary" data-summary={service.id}>
+            <p class="m-contact-form__summary-price">{service.data.title} · {service.data.price}</p>
+            <p>{firstSentence(service.data.description)}</p>
+          </div>
+        ))}
+      </div>
+
+      <fieldset class="m-contact-form__conditional" data-fields="makeup">
+        <legend class="m-contact-form__legend">Sobre tu evento (opcional)</legend>
+        <div class="m-contact-form__grid">
+          <div class="a-input-field">
+            <label class="a-input-field__label" for="event-date">Fecha estimada del evento</label>
+            <input class="a-input-field__control" type="date" id="event-date" name="event_date" />
+          </div>
+          <div class="a-input-field">
+            <label class="a-input-field__label" for="district">Distrito / lugar (Lima)</label>
+            <input class="a-input-field__control" type="text" id="district" name="district" autocomplete="address-level3" />
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="m-contact-form__conditional" data-fields="class">
+        <legend class="m-contact-form__legend">Nivel / modalidad (opcional)</legend>
+        <div class="m-contact-form__chips">
+          {levels.map((level) => (
+            <label class="m-contact-form__chip">
+              <input type="radio" name="level" value={level} />
+              <span>{level}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
       <div class="m-contact-form__grid">
         <div><InputField id="name" label="Nombre" type="text" required autocomplete="name" /></div>
         <div><InputField id="phone" label="Teléfono" type="tel" autocomplete="tel" /></div>
@@ -29,6 +93,17 @@ const accessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
 
       <div class="m-contact-form__action">
         <NavButton text="ENVIAR MENSAJE" variant="bracket" type="submit" />
+        {phone && (
+          <a
+            class="m-contact-form__whatsapp"
+            data-whatsapp={phone}
+            href={buildWhatsAppUrl(phone, 'Hola Mercedes, quisiera hacerte una consulta.')}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Enviar por WhatsApp ↗
+          </a>
+        )}
       </div>
     </div>
   </form>

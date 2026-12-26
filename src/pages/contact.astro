@@ -3,8 +3,10 @@ import '@styles/pages/contact.css';
 import Layout from '@layouts/Layout.astro';
 import ParallaxTitle from '@components/atoms/ParallaxTitle.astro';
 import ContactForm from '@components/molecules/ContactForm.astro';
+import { getFooterData, getServices } from '@utils/content';
 import { breadcrumbsJsonLd, jsonLd, siteOrigin } from '@utils/jsonld';
 
+const [services, footer] = await Promise.all([getServices(), getFooterData()]);
 const origin = siteOrigin(Astro.site);
 const title = 'Contacto | Mercedes Astorima';
 const description = 'Escríbeme para reservar tu maquillaje de novia, social o una clase de automaquillaje en Lima, Perú.';
@@ -41,7 +43,7 @@ const structuredData = jsonLd({
             <p>¿Tienes un proyecto en mente o una fecha especial? Escríbeme y diseñemos juntas tu próximo look.</p>
           </div>
           <div class="p-contact__form-box" id="contact-form-slot">
-            <ContactForm />
+            <ContactForm services={services} phone={footer?.phone} />
           </div>
         </div>
       </div>
