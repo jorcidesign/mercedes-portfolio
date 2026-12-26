@@ -61,7 +61,7 @@ const structuredData = jsonLd({
   <script type="application/ld+json" slot="jsonld" set:html={structuredData} />
 
   <div class="p-home" id="page-home">
-    <HeroMain />
+    <HeroMain images={heroImages} />
     <WorkGalleryHome works={works} />
     <BrandUniverse ventures={ventures} />
   </div>

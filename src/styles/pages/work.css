@@ -118,3 +118,11 @@
         padding: 0 var(--gutter-tablet);
     }
 }
+
+/* Móvil: "MIS MEJORES" no parte línea, escala con el ancho */
+@media (max-width: 47.99em) {
+    .p-work .p-work__title-top,
+    .p-work .p-work__title-bottom {
+        font-size: 12vw;
+    }
+}

@@ -1,15 +1,42 @@
 ---
 import './HeroMain.css';
 import ParallaxTitle from '@components/atoms/ParallaxTitle.astro';
+import ResponsiveImage from '@components/atoms/ResponsiveImage.astro';
+import { getImageSize } from '@utils/imageSize';
+
+interface Props {
+  images: string[];
+}
+
+const { images } = Astro.props;
+// First portrait photo of site/hero.json (the LCP image of the Home).
+const sizes = await Promise.all(images.map(getImageSize));
+const portrait = images.find((_, i) => {
+  const size = sizes[i];
+  return size !== undefined && size.height > size.width;
+});
 ---
 
 <section class="o-hero-main">
-  <div class="o-hero-main__container">
+  <div class:list={['o-hero-main__container', { 'o-hero-main__container--with-photo': portrait }]}>
     <div class="o-hero-main__content">
       <h1 class="u-heading">
         <ParallaxTitle text="LO ÚLTIMO" tag="span" font="sans" speed={0.15} class="o-hero-main__title-top" />
         <ParallaxTitle text="LO MEJOR" tag="span" font="serif" fontStyle="italic" speed={0.05} class="o-hero-main__title-bottom" />
       </h1>
     </div>
+
+    {
+      portrait && (
+        <div class="o-hero-main__photo">
+          <ResponsiveImage
+            src={portrait}
+            alt="Retrato editorial con maquillaje y peinado de Mercedes Astorima"
+            priority
+            sizes="(min-width: 90em) 480px, (min-width: 48em) 34vw, 70vw"
+          />
+        </div>
+      )
+    }
   </div>
 </section>

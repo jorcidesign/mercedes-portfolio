@@ -1,108 +1,74 @@
 /* ============================================
-   HERO MAIN (Organismo)
+   HERO MAIN (Organismo): títulos + retrato editorial
    ============================================ */
 
-/* 1. CAPA EXTERIOR: Límites visuales */
 .o-hero-main {
-    /* Usamos el token de Viewport dinámico (100dvh) para evitar bugs en Safari iOS */
     min-height: 100svh;
     width: 100%;
     background-color: var(--c-white);
     color: var(--c-black);
     overflow: hidden;
-    /* Cortamos lo que el parallax empuje fuera */
     display: flex;
     align-items: center;
-    /* Centramos el contenedor maestro verticalmente */
 }
 
-/* 2. CAPA INTERIOR: La Malla Maestra (¡IGUAL QUE LA GALERÍA!) */
 .o-hero-main__container {
     width: 100%;
     max-width: var(--max-width, 1440px);
     margin: 0 auto;
-
-    /* 🔥 EL SECRETO DE LA AGENCIA: Usa exactamente la misma pared lateral que la galería */
-    padding: 0 var(--gutter-desktop);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: var(--space-8);
+    /* Aire bajo el header fijo */
+    padding: 6rem var(--gutter-mobile) var(--space-8);
 }
 
-/* 3. CAPA DE CONTENIDO: Distribución de los textos */
+/* Los títulos escalan con el ancho de su columna (no parten línea) */
 .o-hero-main__content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
     width: 100%;
+    container-type: inline-size;
 }
 
-/* ============================================
-   ESTILOS DE LOS SLOTS (Asimetría)
-   ============================================ */
-
-/* Al pasarle estas clases al Átomo mediante customClass, 
-   controlamos su posición sin tocar su código interno */
+.o-hero-main .o-hero-main__title-top,
+.o-hero-main .o-hero-main__title-bottom {
+    font-size: min(16cqi, 12rem);
+}
 
 .o-hero-main__title-top {
-    margin-left: 0;
+    position: relative;
     z-index: 2;
-    /* Siempre por encima */
 }
 
-.o-hero-main__title-bottom {
-    margin-left: 0;
-    z-index: 1;
-    /* Por debajo del ampersand (&) */
+/* Asimetría editorial */
+.o-hero-main .o-hero-main__title-bottom {
+    padding-left: 14cqi;
 }
 
-/* ============================================
-   MEDIA QUERIES (Sincronizadas con tus tokens)
-   ============================================ */
-
-/* MÓVIL */
-@media (max-width: 51em) {
-    .o-hero-main__container {
-        padding: 0 var(--gutter-mobile);
-    }
+.o-hero-main__photo {
+    /* 2:3 — limitado también por la altura para que entre en la primera pantalla */
+    width: min(70vw, 36svh);
 }
 
-/* TABLET Y DESKTOP */
 @media (min-width: 48em) {
     .o-hero-main__container {
-        padding: 0 var(--gutter-tablet);
+        padding: 7rem var(--gutter-tablet) var(--space-10);
     }
 
-    /* Replicamos tu diseño original asimétrico, pero ahora protegido por los gutters */
-    .o-hero-main__title-top {
-        margin-left: -15vw;
-        margin-bottom: -2vw;
-        /* Pegado al texto de abajo */
+    .o-hero-main__container--with-photo {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        align-items: center;
+        column-gap: 4vw;
     }
 
-    .o-hero-main__title-bottom {
-        margin-left: 15vw;
+    .o-hero-main__photo {
+        justify-self: end;
+        width: min(100%, 50svh);
     }
 }
 
-/* DESKTOP GRANDE */
 @media (min-width: 64em) {
     .o-hero-main__container {
-        padding: 0 var(--gutter-desktop);
-    }
-
-    /* En pantallas muy grandes, evitamos que los VW se salgan del container */
-    .o-hero-main__title-top {
-        margin-left: -10vw;
-    }
-
-    .o-hero-main__title-bottom {
-        margin-left: 10vw;
-    }
-}
-
-/* Móvil: los títulos no parten línea, así que escalan con el ancho */
-@media (max-width: 47.99em) {
-    .o-hero-main__title-top,
-    .o-hero-main__title-bottom {
-        font-size: min(var(--text-hero), 14vw);
+        padding-inline: var(--gutter-desktop);
     }
 }
