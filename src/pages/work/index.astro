@@ -4,7 +4,7 @@ import Layout from '@layouts/Layout.astro';
 import ParallaxTitle from '@components/atoms/ParallaxTitle.astro';
 import WorkGallerySection from '@components/organisms/WorkGallerySection.astro';
 import { getWorks } from '@utils/content';
-import { jsonLd, siteOrigin } from '@utils/jsonld';
+import { breadcrumbsJsonLd, jsonLd, siteOrigin } from '@utils/jsonld';
 
 const works = await getWorks();
 const origin = siteOrigin(Astro.site);
@@ -13,23 +13,28 @@ const description = 'Mis mejores trabajos de maquillaje social, de novias y edit
 
 const structuredData = jsonLd({
   '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: title,
-  description,
-  url: `${origin}/work`,
-  mainEntity: {
-    '@type': 'ItemList',
-    itemListElement: works.map((work, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      url: `${origin}/work/${work.id}`,
-      name: work.data.title,
-    })),
-  },
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: title,
+      description,
+      url: `${origin}/work`,
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: works.map((work, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          url: `${origin}/work/${work.id}`,
+          name: work.data.title,
+        })),
+      },
+    },
+    breadcrumbsJsonLd(origin, [{ name: 'Portafolio', path: '/work' }]),
+  ],
 });
 ---
 
-<Layout title={title} description={description} image={works[0]?.data.imageUrl}>
+<Layout title={title} description={description} image={works[0]?.data.imageUrl} imageAlt={works[0]?.data.imageAlt}>
   <script type="application/ld+json" slot="jsonld" set:html={structuredData} />
 
   <div class="p-work" id="page-work">

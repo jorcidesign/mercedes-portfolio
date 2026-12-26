@@ -4,7 +4,7 @@ import Layout from '@layouts/Layout.astro';
 import ParallaxTitle from '@components/atoms/ParallaxTitle.astro';
 import ServiceStack from '@components/organisms/ServiceStack.astro';
 import { getServices } from '@utils/content';
-import { jsonLd, siteOrigin } from '@utils/jsonld';
+import { breadcrumbsJsonLd, jsonLd, siteOrigin } from '@utils/jsonld';
 
 const services = await getServices();
 const origin = siteOrigin(Astro.site);
@@ -18,7 +18,8 @@ const parsePrice = (price: string): { price: string; priceCurrency: string } | n
 
 const structuredData = jsonLd({
   '@context': 'https://schema.org',
-  '@graph': services.map((service) => {
+  '@graph': [
+    ...services.map((service) => {
     const offer = parsePrice(service.data.price);
     return {
       '@type': 'Service',
@@ -31,10 +32,12 @@ const structuredData = jsonLd({
       ...(offer ? { offers: { '@type': 'Offer', ...offer, url: `${origin}/contact`, description: service.data.price } } : {}),
     };
   }),
+    breadcrumbsJsonLd(origin, [{ name: 'Servicios', path: '/services' }]),
+  ],
 });
 ---
 
-<Layout title={title} description={description} image={services[0]?.data.imageUrl}>
+<Layout title={title} description={description} image={services[0]?.data.imageUrl} imageAlt={services[0]?.data.imageAlt}>
   <script type="application/ld+json" slot="jsonld" set:html={structuredData} />
 
   <div class="p-services" id="page-services">

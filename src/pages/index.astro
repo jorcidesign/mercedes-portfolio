@@ -21,6 +21,13 @@ const structuredData = jsonLd({
   '@context': 'https://schema.org',
   '@graph': [
     {
+      '@type': 'WebSite',
+      '@id': `${origin}/#website`,
+      name: 'Mercedes Astorima',
+      url: `${origin}/`,
+      inLanguage: 'es-PE',
+    },
+    {
       '@type': 'Person',
       '@id': `${origin}/#person`,
       name: 'Mercedes Astorima',
@@ -57,6 +64,7 @@ const structuredData = jsonLd({
   title="Mercedes Astorima | Maquillaje Profesional y Estilismo en Lima"
   description="Portafolio oficial de Mercedes Astorima. Maquillaje social, de novias, editorial y estilismo en Lima, Perú."
   image={heroImages[0]}
+  imageAlt="Retrato editorial con maquillaje y peinado de Mercedes Astorima"
 >
   <script type="application/ld+json" slot="jsonld" set:html={structuredData} />
 

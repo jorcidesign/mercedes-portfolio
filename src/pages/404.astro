@@ -3,9 +3,7 @@ import Layout from '@layouts/Layout.astro';
 import NavButton from '@components/atoms/NavButton.astro';
 ---
 
-<Layout title="Página no encontrada | Mercedes Astorima" description="La página que buscas no existe o fue movida.">
-  <meta name="robots" content="noindex" slot="head" />
-
+<Layout title="Página no encontrada | Mercedes Astorima" description="La página que buscas no existe o fue movida." noindex>
   <section class="p-not-found">
     <p class="p-not-found__code" aria-hidden="true">404</p>
     <h1 class="p-not-found__title">Esta página no existe</h1>

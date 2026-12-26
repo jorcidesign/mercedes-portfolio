@@ -3,7 +3,7 @@ import '@styles/pages/contact.css';
 import Layout from '@layouts/Layout.astro';
 import ParallaxTitle from '@components/atoms/ParallaxTitle.astro';
 import ContactForm from '@components/molecules/ContactForm.astro';
-import { jsonLd, siteOrigin } from '@utils/jsonld';
+import { breadcrumbsJsonLd, jsonLd, siteOrigin } from '@utils/jsonld';
 
 const origin = siteOrigin(Astro.site);
 const title = 'Contacto | Mercedes Astorima';
@@ -11,11 +11,16 @@ const description = 'Escríbeme para reservar tu maquillaje de novia, social o u
 
 const structuredData = jsonLd({
   '@context': 'https://schema.org',
-  '@type': 'ContactPage',
-  name: title,
-  description,
-  url: `${origin}/contact`,
-  about: { '@type': 'Person', name: 'Mercedes Astorima', url: `${origin}/` },
+  '@graph': [
+    {
+      '@type': 'ContactPage',
+      name: title,
+      description,
+      url: `${origin}/contact`,
+      about: { '@type': 'Person', name: 'Mercedes Astorima', url: `${origin}/` },
+    },
+    breadcrumbsJsonLd(origin, [{ name: 'Contacto', path: '/contact' }]),
+  ],
 });
 ---
 

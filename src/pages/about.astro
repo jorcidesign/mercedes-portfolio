@@ -6,7 +6,7 @@ import ResponsiveImage from '@components/atoms/ResponsiveImage.astro';
 import SignatureMark from '@components/atoms/SignatureMark.astro';
 import { getEntry } from 'astro:content';
 import { getSocials } from '@utils/content';
-import { jsonLd, siteOrigin } from '@utils/jsonld';
+import { breadcrumbsJsonLd, jsonLd, siteOrigin } from '@utils/jsonld';
 
 const [about, socials] = await Promise.all([getEntry('about', 'about'), getSocials()]);
 const sections = about?.data.sections ?? [];
@@ -21,22 +21,27 @@ const gridModifier = (orientation: 'portrait' | 'landscape', index: number): str
 
 const structuredData = jsonLd({
   '@context': 'https://schema.org',
-  '@type': 'AboutPage',
-  name: title,
-  description,
-  url: `${origin}/about`,
-  mainEntity: {
-    '@type': 'Person',
-    name: 'Mercedes Astorima',
-    jobTitle: 'Maquilladora profesional y estilista',
-    image: sections[0]?.imageUrl,
-    url: `${origin}/`,
-    sameAs: socials.map((s) => s.url),
-  },
+  '@graph': [
+    {
+      '@type': 'AboutPage',
+      name: title,
+      description,
+      url: `${origin}/about`,
+      mainEntity: {
+        '@type': 'Person',
+        name: 'Mercedes Astorima',
+        jobTitle: 'Maquilladora profesional y estilista',
+        image: sections[0]?.imageUrl,
+        url: `${origin}/`,
+        sameAs: socials.map((s) => s.url),
+      },
+    },
+    breadcrumbsJsonLd(origin, [{ name: 'Sobre mí', path: '/about' }]),
+  ],
 });
 ---
 
-<Layout title={title} description={description} image={sections[0]?.imageUrl}>
+<Layout title={title} description={description} image={sections[0]?.imageUrl} imageAlt={sections[0]?.imageAlt}>
   <script type="application/ld+json" slot="jsonld" set:html={structuredData} />
 
   <div class="p-about" id="page-about">
