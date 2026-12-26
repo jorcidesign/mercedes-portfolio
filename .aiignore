@@ -1,0 +1,54 @@
+# .aiignore — lista maestra de lo que los agentes NO deben leer (sintaxis .gitignore)
+# Gemini CLI la usa vía .geminiignore (copia idéntica: `cp .aiignore .geminiignore`).
+# Claude Code NO lee este archivo: sus reglas viven en .claude/settings.json (permissions.deny).
+
+# Secretos
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.p12
+.vercel/
+
+# Dependencias y artefactos de build
+node_modules/
+.astro/
+dist/
+out/
+build/
+.turbo/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+
+# Lockfiles (ruido, poco valor para el agente)
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# Snapshots de referencia descargados
+references/
+reference/
+
+# Binarios pesados
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.avif
+*.gif
+*.ico
+*.mp4
+*.webm
+*.m3u8
+*.glb
+*.gltf
+*.riv
+*.woff
+*.woff2
+*.ttf
+*.otf
