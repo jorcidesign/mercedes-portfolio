@@ -1,0 +1,60 @@
+---
+import '@styles/main.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+}
+
+const {
+  title = 'Mercedes Astorima | Maquillaje Profesional y Estilismo',
+  description = 'Portafolio oficial de Mercedes Astorima. Especialista en maquillaje social, de novias, editorial y estilismo en Lima, Perú.',
+  image = 'https://res.cloudinary.com/dhlkqt62w/image/upload/f_auto,q_auto,w_1200/v1776089012/IMG_3315_ypkvsk.jpg',
+  type = 'website',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="google-site-verification" content="h_SGNeogNGBtD5JqG5HV90LGasEwKIwBArs62UOkCr0" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Mercedes Astorima" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_PE" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&display=swap"
+    />
+
+    <slot name="jsonld" />
+    <slot name="head" />
+  </head>
+  <body>
+    <main id="swup" class="transition-fade">
+      <slot />
+    </main>
+  </body>
+</html>

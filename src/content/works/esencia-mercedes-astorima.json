@@ -1,0 +1,55 @@
+{
+  "id": "7",
+  "title": "Autorretrato: La Esencia de Mercedes",
+  "description": "La identidad visual de la artista. Un reflejo personal de maestría, dedicación y pasión absoluta por el arte del maquillaje.",
+  "category": "Branding",
+  "date": "2024-03-20",
+  "imageUrl": "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113519/IMG_9712.jpg_6_960_4_640_pixeles_j9jn0x.jpg",
+  "layout": "image-left",
+  "gallery": [
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113518/IMG_9693.jpg_6_960_4_640_pixeles_cxhu8l.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113517/IMG_9703.jpg_6_960_4_640_pixeles_ool4l4.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113509/IMG_9734.jpg_6_960_4_640_pixeles_1_r5zevc.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113508/IMG_9714.jpg_6_769_4_513_pixeles_kcxa5f.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113507/IMG_9687.jpg_6_646_4_431_pixeles_uaukfp.jpg"
+  ],
+  "credits": [
+    {
+      "id": 1,
+      "role": "Makeup",
+      "name": "Mercedes Astorima",
+      "url": "https://www.instagram.com/mercedesastorimamakeup"
+    },
+    {
+      "id": 2,
+      "role": "Outfit",
+      "name": "@oda_peru",
+      "url": "https://www.instagram.com/oda_peru"
+    },
+    {
+      "id": 3,
+      "role": "Styling",
+      "name": "@kate_kastaneda",
+      "url": "https://www.instagram.com/kate_kastaneda"
+    },
+    {
+      "id": 4,
+      "role": "MUA Maestro",
+      "name": "@martincatalogne",
+      "url": "https://www.instagram.com/martincatalogne"
+    },
+    {
+      "id": 5,
+      "role": "Fotografía",
+      "name": "@yumefarfan_photo",
+      "url": "https://www.instagram.com/yumefarfan_photo"
+    }
+  ],
+  "nextWork": {
+    "slug": "luz-perfeccion-naysha",
+    "title": "Luz y Perfección: Naysha",
+    "imageUrl": "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776117685/IMG_9206_wdc1sj.jpg"
+  },
+  "imageAlt": "Autorretrato de Mercedes Astorima, maquilladora profesional",
+  "featured": false
+}

@@ -1,0 +1,51 @@
+{
+  "id": "5",
+  "title": "Ensueño Nupcial Katia",
+  "description": "El maquillaje nupcial perfecto: romántico, de larga duración y diseñado meticulosamente para brillar en el gran día.",
+  "category": "Novias",
+  "date": "2024-02-10",
+  "imageUrl": "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776119415/Katia1_fmxlox.jpg",
+  "layout": "image-left",
+  "gallery": [
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776119416/Novia-_Mercedes-_Katia--2496_ubgmer.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776119418/Novia-_Mercedes-_Katia--2504_tpdoh2.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776119420/Novia-_Mercedes-_Katia--2453_zdnjsx.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776119421/Novia-_Mercedes-_Katia--2776_ob4bl8.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776119443/Novia-_Mercedes-_Katia--2451_1_rag87f.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776119444/Novia-_Mercedes-_Katia--2507_thmxhy.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776119446/Novia-_Mercedes-_Katia--2517_swgsgd.jpg"
+  ],
+  "credits": [
+    {
+      "id": 1,
+      "role": "Makeup & Hair",
+      "name": "Mercedes Astorima",
+      "url": "https://www.instagram.com/mercedesastorimamakeup"
+    },
+    {
+      "id": 2,
+      "role": "Modelo",
+      "name": "@kati.carty",
+      "url": "https://www.instagram.com/kati.carty"
+    },
+    {
+      "id": 3,
+      "role": "Fotografía",
+      "name": "@danyochoa_",
+      "url": "https://www.instagram.com/danyochoa_"
+    },
+    {
+      "id": 4,
+      "role": "Diseñadora",
+      "name": "@maracamposatelier",
+      "url": "https://www.instagram.com/maracamposatelier"
+    }
+  ],
+  "nextWork": {
+    "slug": "espiritu-libre-martha",
+    "title": "Espíritu Libre: Martha Boho",
+    "imageUrl": "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113396/_DSC1146_z8jnqc.jpg"
+  },
+  "imageAlt": "Novia Katia con maquillaje nupcial romántico y de larga duración",
+  "featured": false
+}

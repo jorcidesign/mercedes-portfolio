@@ -1,0 +1,30 @@
+{
+  "id": "3",
+  "title": "Elegancia Atemporal Cehila",
+  "description": "Un estilo clásico y refinado, donde la mirada toma el protagonismo absoluto complementado con una piel aterciopelada.",
+  "category": "Social",
+  "date": "2023-12-05",
+  "imageUrl": "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113415/Cehila-Mercedes-1308_tq4whj.jpg",
+  "layout": "image-left",
+  "gallery": [
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113412/Cehila-Mercedes-1200_uariu9.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113412/Cehila-Mercedes-1297_iawhtx.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113411/Cehila-Mercedes-1030_wdzvsl.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113410/Cehila-Mercedes-1008_ufj18n.jpg"
+  ],
+  "credits": [
+    {
+      "id": 1,
+      "role": "Makeup",
+      "name": "Mercedes Astorima",
+      "url": "https://www.instagram.com/mercedesastorimamakeup"
+    }
+  ],
+  "nextWork": {
+    "slug": "vanguardia-y-color-frida",
+    "title": "Vanguardia y Color: Frida",
+    "imageUrl": "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776089596/IMG_3304_1_ac3dlh.jpg"
+  },
+  "imageAlt": "Retrato de Cehila con maquillaje clásico que resalta la mirada",
+  "featured": true
+}

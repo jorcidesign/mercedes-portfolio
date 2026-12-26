@@ -1,0 +1,55 @@
+{
+  "id": "6",
+  "title": "Espíritu Libre: Martha Boho Style",
+  "description": "Ondas relajadas y un maquillaje en tonos cálidos que capturan a la perfección la esencia del estilo bohemio chic.",
+  "category": "Editorial",
+  "date": "2024-03-05",
+  "imageUrl": "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113396/_DSC1146_z8jnqc.jpg",
+  "layout": "image-right",
+  "gallery": [
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113393/_DSC1003_dzsqhb.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113394/_DSC1177_lqnwtm.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113394/_DSC1270_htfhqf.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113394/_DSC1481_lv6tf1.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113393/_DSC1348_i2qlhf.jpg"
+  ],
+  "credits": [
+    {
+      "id": 1,
+      "role": "Makeup & Hair",
+      "name": "Mercedes Astorima",
+      "url": "https://www.instagram.com/mercedesastorimamakeup"
+    },
+    {
+      "id": 2,
+      "role": "Modelo",
+      "name": "@marhasenauer_ok",
+      "url": "https://www.instagram.com/marhasenauer_ok"
+    },
+    {
+      "id": 3,
+      "role": "Fotografía",
+      "name": "@budabluesfoto",
+      "url": "https://www.instagram.com/budabluesfoto"
+    },
+    {
+      "id": 4,
+      "role": "Tocados",
+      "name": "@labibe_headpieces",
+      "url": "https://www.instagram.com/labibe_headpieces"
+    },
+    {
+      "id": 5,
+      "role": "Vestido",
+      "name": "@karinagiannonifd",
+      "url": "https://www.instagram.com/karinagiannonifd"
+    }
+  ],
+  "nextWork": {
+    "slug": "esencia-mercedes-astorima",
+    "title": "La Esencia de Mercedes",
+    "imageUrl": "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113519/IMG_9712.jpg_6_960_4_640_pixeles_j9jn0x.jpg"
+  },
+  "imageAlt": "Retrato de Martha con ondas relajadas y maquillaje cálido de estilo boho",
+  "featured": false
+}

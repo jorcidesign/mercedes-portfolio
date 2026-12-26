@@ -1,0 +1,52 @@
+{
+  "id": "2",
+  "title": "Resplandor Natural Daniela",
+  "description": "Maquillaje de acabado luminoso y piel de porcelana, ideal para destacar la belleza auténtica en eventos de día.",
+  "category": "Social",
+  "date": "2023-11-20",
+  "imageUrl": "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776117790/IMG_8129_mdho8a.jpg",
+  "layout": "image-right",
+  "gallery": [
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776117790/IMG_8133_er9aex.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776088600/2e253bfe-0c9c-4c49-b7d5-1c76b8031f3a.png"
+  ],
+  "credits": [
+    {
+      "id": 1,
+      "role": "Makeup",
+      "name": "Mercedes Astorima",
+      "url": "https://www.instagram.com/mercedesastorimamakeup"
+    },
+    {
+      "id": 2,
+      "role": "Modelo",
+      "name": "@danieladelascasas_",
+      "url": "https://www.instagram.com/danieladelascasas_"
+    },
+    {
+      "id": 3,
+      "role": "Tocados",
+      "name": "@labibe_headpieces",
+      "url": "https://www.instagram.com/labibe_headpieces"
+    },
+    {
+      "id": 4,
+      "role": "Fotografía",
+      "name": "@yumefarfan_photo",
+      "url": "https://www.instagram.com/yumefarfan_photo"
+    },
+    {
+      "id": 5,
+      "role": "Pose",
+      "name": "@fridisimaa",
+      "url": "https://www.instagram.com/fridisimaa"
+    }
+  ],
+  "nextWork": {
+    "slug": "elegancia-atemporal-cehila",
+    "title": "Elegancia Atemporal Cehila",
+    "imageUrl": "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776113415/Cehila-Mercedes-1308_tq4whj.jpg"
+  },
+  "imageAlt": "Retrato de Daniela con maquillaje luminoso de piel de porcelana",
+  "featured": true
+}

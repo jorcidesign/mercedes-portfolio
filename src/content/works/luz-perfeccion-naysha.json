@@ -1,0 +1,42 @@
+{
+  "id": "8",
+  "title": "Luz y Perfección: Naysha",
+  "description": "Tonos cálidos y un perfilado impecable para lograr una apariencia magnética, resaltando la estructura natural del rostro.",
+  "category": "Social",
+  "date": "2024-04-02",
+  "imageUrl": "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776117685/IMG_9206_wdc1sj.jpg",
+  "layout": "image-right",
+  "gallery": [
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776117684/IMG_9177_fmw320.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776117684/IMG_9205_szatjp.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776117683/IMG_9203_pr0jf5.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776117682/IMG_9191_uldqnc.jpg"
+  ],
+  "credits": [
+    {
+      "id": 1,
+      "role": "Makeup",
+      "name": "Mercedes Astorima",
+      "url": "https://www.instagram.com/mercedesastorimamakeup"
+    },
+    {
+      "id": 2,
+      "role": "Modelo",
+      "name": "@naysha.paz",
+      "url": "https://www.instagram.com/naysha.paz"
+    },
+    {
+      "id": 3,
+      "role": "Fotografía",
+      "name": "@yumefarfan_photo",
+      "url": "https://www.instagram.com/yumefarfan_photo"
+    }
+  ],
+  "nextWork": {
+    "slug": "glamour-sofisticado-viemuriel",
+    "title": "Glamour Sofisticado Viemuriel",
+    "imageUrl": "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776121677/19aa5e2f-a988-4921-a713-65ac4cb65175.png"
+  },
+  "imageAlt": "Retrato de Naysha con tonos cálidos y perfilado impecable",
+  "featured": false
+}

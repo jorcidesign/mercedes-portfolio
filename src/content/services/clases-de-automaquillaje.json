@@ -1,0 +1,16 @@
+{
+  "id": "3",
+  "title": "Clases de Auto maquillaje",
+  "description": "Aprende a dominar tus propios rasgos y a sacarle el máximo partido a tu neceser. Sesiones personalizadas donde te enseñaré desde la correcta preparación de la piel hasta las técnicas profesionales para lograr looks de día y de noche.",
+  "features": [
+    "Revisión de tu neceser actual",
+    "Rutina de Skincare paso a paso",
+    "Look de diario (Glow natural)",
+    "Transformación a look de noche",
+    "Dossier digital con recomendaciones"
+  ],
+  "price": "$150 USD / Sesión",
+  "imageUrl": "https://res.cloudinary.com/dhlkqt62w/image/upload/v1782258608/1b75da40-b414-4698-b36f-dc04768c31e6.png",
+  "imageAlt": "Clases de automaquillaje y brochas",
+  "order": 3
+}

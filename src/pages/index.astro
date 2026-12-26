@@ -1,0 +1,14 @@
+---
+import Layout from '@layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const works = await getCollection('works');
+---
+
+<Layout>
+  <h1>Mercedes Astorima</h1>
+  <p>Lote 2 — {works.length} trabajos cargados.</p>
+  <ul>
+    {works.map((w) => <li>{w.data.title}</li>)}
+  </ul>
+</Layout>

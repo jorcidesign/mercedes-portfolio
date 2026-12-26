@@ -1,0 +1,43 @@
+{
+  "id": "4",
+  "title": "Vanguardia y Color: Frida Editorial",
+  "description": "Exploración artística de texturas, contrastes y pigmentos vibrantes para una sesión editorial de alta moda.",
+  "category": "Editorial",
+  "date": "2024-01-15",
+  "imageUrl": "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776089596/IMG_3304_1_ac3dlh.jpg",
+  "layout": "image-right",
+  "gallery": [
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776089595/IMG_3299_kx7xem.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776089595/IMG_3283_rkr6tc.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776089595/IMG_3310_jvg2hl.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776089594/IMG_3286_qgqpi7.jpg",
+    "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776089012/IMG_3315_ypkvsk.jpg"
+  ],
+  "credits": [
+    {
+      "id": 1,
+      "role": "Makeup & Hair",
+      "name": "Mercedes Astorima",
+      "url": "https://www.instagram.com/mercedesastorimamakeup"
+    },
+    {
+      "id": 2,
+      "role": "Modelo",
+      "name": "@fridisimaa",
+      "url": "https://www.instagram.com/fridisimaa"
+    },
+    {
+      "id": 3,
+      "role": "Fotografía",
+      "name": "@yumefarfan_photo",
+      "url": "https://www.instagram.com/yumefarfan_photo"
+    }
+  ],
+  "nextWork": {
+    "slug": "ensueno-nupcial-katia",
+    "title": "Ensueño Nupcial Katia",
+    "imageUrl": "https://res.cloudinary.com/dhlkqt62w/image/upload/v1776119415/Katia1_fmxlox.jpg"
+  },
+  "imageAlt": "Sesión editorial de Frida con maquillaje de colores vibrantes y texturas",
+  "featured": true
+}
