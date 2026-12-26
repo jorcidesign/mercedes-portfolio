@@ -52,22 +52,31 @@
 }
 
 /* ============================================
-   MEDIA QUERIES (Móvil)
+   MÓVIL Y TABLET TÁCTIL (MOBILE_GALLERY_QUERY)
    ============================================ */
-@media (max-width: 48em) {
+@media (max-width: 48em), (pointer: coarse) and (max-width: 64em) {
     .m-work-credits {
-        padding: 0 15vw;
+        width: 100%;
+        height: auto;
+        box-sizing: border-box;
+        padding: 1.5rem 1.5rem 0.5rem;
     }
 
     .m-work-credits__list {
-        /* 🔥 FIX: Lo forzamos a seguir en fila horizontal */
-        flex-direction: row;
-        gap: 12vw;
-        /* Un poco más de aire relativo en móviles para que se sienta premium */
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem 1.25rem;
+        width: 100%;
+    }
+
+    .m-work-credits__item {
+        gap: 0.5rem;
     }
 
     .m-work-credits__name {
-        font-size: 1.8rem;
-        /* Ajuste para que encaje hermoso en móvil sin perder impacto */
+        /* Que quepa un usuario largo (@…) en media pantalla */
+        font-size: clamp(1.1rem, 4.8vw, 1.5rem);
+        white-space: normal;
+        overflow-wrap: anywhere;
     }
 }

@@ -79,6 +79,10 @@ export class ScrollOrchestrator {
     this.imageListeners = [];
     if (this.recalcTimer !== null) window.clearTimeout(this.recalcTimer);
     this.recalcTimer = null;
+    // Leave no desktop layout behind (e.g. rotating into the vertical gallery).
+    this.els.root.style.height = '';
+    this.els.heroLid.style.transform = '';
+    this.els.track.style.transform = '';
   }
 
   // ── Dimensions ────────────────────────────────────────────

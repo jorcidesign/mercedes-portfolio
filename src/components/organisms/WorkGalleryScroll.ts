@@ -3,6 +3,7 @@ import { scroll } from '@core/scroll';
 import { ScrollOrchestrator } from '@core/ScrollOrchestrator';
 import { GhostManager } from '@core/GhostManager';
 import { navigateTo } from '@core/router';
+import { MOBILE_GALLERY_QUERY } from '@utils/viewport';
 
 const OVERSCROLL_THRESHOLD = 150;
 /** Trackpad inertia from the previous page must not chain into the next one. */
@@ -10,8 +11,9 @@ const MOUNT_GRACE_MS = 600;
 const PULL_RESET_DELAY_MS = 260;
 
 /**
- * `<c-work-gallery-scroll>`: hero lid rises, then the track moves horizontally.
- * Overscrolling past the end shows pull progress and navigates to the next work.
+ * `<c-work-gallery-scroll>`: on desktop the hero lid rises, then the track moves horizontally,
+ * and overscrolling past the end shows pull progress and navigates to the next work.
+ * On `MOBILE_GALLERY_QUERY` it does nothing: the layout is a native vertical page.
  */
 export class WorkGalleryScroll extends BasePage {
   private orchestrator: ScrollOrchestrator | null = null;
@@ -25,14 +27,31 @@ export class WorkGalleryScroll extends BasePage {
   private touchY = 0;
 
   protected override onEnter(): void {
-    this.mountedAt = performance.now();
     this.root = this.querySelector<HTMLElement>('.o-work-gallery-scroll');
     this.nextTrigger = this.querySelector<HTMLElement>('#next-work-trigger');
+
+    const mobile = window.matchMedia(MOBILE_GALLERY_QUERY);
+    const sync = (): void => {
+      this.teardownTrack();
+      if (!mobile.matches) this.setupTrack();
+      scroll.resize();
+    };
+    mobile.addEventListener('change', sync);
+    sync();
+
+    this.addCleanup(() => {
+      mobile.removeEventListener('change', sync);
+      this.teardownTrack();
+    });
+  }
+
+  private setupTrack(): void {
     const stickyBox = this.querySelector<HTMLElement>('#work-gallery-sticky');
     const heroLid = this.querySelector<HTMLElement>('#work-gallery-hero-slot');
     const track = this.querySelector<HTMLElement>('#work-gallery-track');
     if (!this.root || !stickyBox || !heroLid || !track) return;
 
+    this.mountedAt = performance.now();
     this.orchestrator = new ScrollOrchestrator(
       { root: this.root, stickyBox, heroLid, track },
       { onTrackEndThreshold: 5 },
@@ -43,16 +62,20 @@ export class WorkGalleryScroll extends BasePage {
     window.addEventListener('touchstart', this.onTouchStart, { passive: true });
     window.addEventListener('touchmove', this.onTouchMove, { passive: true });
     window.addEventListener('touchend', this.onTouchEnd, { passive: true });
-    this.addCleanup(() => {
-      this.orchestrator?.destroy();
-      this.orchestrator = null;
-      if (this.pullResetTimer !== null) window.clearTimeout(this.pullResetTimer);
-      this.pullResetTimer = null;
-      window.removeEventListener('wheel', this.onWheel);
-      window.removeEventListener('touchstart', this.onTouchStart);
-      window.removeEventListener('touchmove', this.onTouchMove);
-      window.removeEventListener('touchend', this.onTouchEnd);
-    });
+  }
+
+  /** Safe to call when the track was never set up. */
+  private teardownTrack(): void {
+    this.orchestrator?.destroy();
+    this.orchestrator = null;
+    if (this.pullResetTimer !== null) window.clearTimeout(this.pullResetTimer);
+    this.pullResetTimer = null;
+    this.overscroll = 0;
+    this.setPullProgress(0);
+    window.removeEventListener('wheel', this.onWheel);
+    window.removeEventListener('touchstart', this.onTouchStart);
+    window.removeEventListener('touchmove', this.onTouchMove);
+    window.removeEventListener('touchend', this.onTouchEnd);
   }
 
   private setPullProgress(value: number): void {

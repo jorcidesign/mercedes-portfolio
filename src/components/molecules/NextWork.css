@@ -148,54 +148,78 @@
 }
 
 /* ============================================
-   MÓVIL
+   MÓVIL Y TABLET TÁCTIL (MOBILE_GALLERY_QUERY)
    ============================================ */
-@media (max-width: 48em) {
-
-    /* dvh = Dynamic Viewport Height — respeta la barra del navegador en iOS Safari.
-       Esto evita que los elementos posicionados con bottom: X escapen del viewport. */
+@media (max-width: 48em), (pointer: coarse) and (max-width: 64em) {
     .m-next-work {
-        height: 100svh;
-    }
-
-    .m-next-work__text-area {
-        /* Cambiamos a flex column para que el label y el título
-           se distribuyan con justify-content en lugar de absolute.
-           Así el título nunca puede quedar fuera de pantalla. */
-        height: 100svh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        /* label centrado verticalmente */
-        padding-bottom: 3rem;
-        /* respira al fondo */
-        box-sizing: border-box;
-    }
-
-    /* El label sale del flujo normal de flex porque ya tiene position: absolute.
-       Lo mantenemos centrado pero lo hacemos relativo al propio contenedor dvh */
-    .m-next-work__label {
-        /* Conservamos la rotación, solo nos aseguramos de que cabe */
-        font-size: clamp(2rem, 7vw, 5rem);
-    }
-
-    /* El título abandona el absolute y vuelve al flujo flex */
-    .m-next-work__title {
-        position: static;
-        transform: none;
-        margin-top: auto;
-        /* se empuja al fondo dentro del flex */
-        text-align: center;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        height: auto;
+        margin: 1rem 0 0;
     }
 
     .m-next-work__image-area {
-        height: 100svh;
+        grid-area: 1 / 1;
+        display: block;
+        width: 100%;
+        height: auto;
     }
 
-    /* Hacemos match con el tamaño de la foto principal del tren (75svh) */
     .m-next-work__image-area .a-image-reveal,
     .m-next-work__image-area .a-image-reveal__frame {
-        height: 75svh !important;
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .m-next-work__image-area .a-image-reveal__parallax {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+    .m-next-work .m-next-work__image-area .a-image-reveal__img,
+    .m-next-work:hover .m-next-work__image-area .a-image-reveal__img {
+        object-fit: cover !important;
+        object-position: center !important;
+        transform: none !important;
+    }
+
+    .m-next-work__text-area {
+        grid-area: 1 / 1;
+        align-self: end;
+        z-index: 2;
+        width: 100%;
+        height: auto;
+        box-sizing: border-box;
+        padding: 6rem 1.25rem 1.5rem;
+        text-align: center;
+        color: var(--c-white, #ffffff);
+        background: linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.82),
+            rgba(0, 0, 0, 0.66) calc(100% - 6rem),
+            rgba(0, 0, 0, 0)
+        );
+    }
+
+    .m-next-work .m-next-work__label,
+    .m-next-work:hover .m-next-work__label {
+        position: static;
+        transform: none;
+        font-size: clamp(2.5rem, 13vw, 5rem);
+        white-space: normal;
+        color: inherit;
+    }
+
+    .m-next-work__title {
+        position: static;
+        transform: none;
+        margin-top: 0.75rem;
+        white-space: normal;
+        opacity: 1;
+    }
+
+    .m-next-work__progress {
+        display: none;
     }
 }

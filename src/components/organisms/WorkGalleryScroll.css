@@ -119,31 +119,6 @@
     display: block;
 }
 
-/* ============================================
-   MÓVIL
-   ============================================ */
-@media (max-width: 48em) {
-    .o-gallery-track__files {
-        gap: 8vw;
-    }
-
-    /* Nunca más ancho que el hueco libre junto al anillo: sin recortes */
-    .o-gallery-track__item--main,
-    .o-gallery-track__item--regular {
-        height: min(75svh, calc((100vw - var(--anillo-width) - 24px) / var(--ratio)));
-    }
-
-    .o-gallery-track__item--small {
-        height: min(55svh, calc((100vw - var(--anillo-width) - 24px) / var(--ratio)));
-    }
-}
-/* ── Anillo: ancho responsivo sin JS ── */
-@media (max-width: 48em) {
-    .o-work-gallery-scroll {
-        --anillo-width: 40px;
-    }
-}
-
 /* Marco de imagen del tren: el ancho sale de la altura del vagón y del aspect-ratio */
 .o-gallery-track__item .a-image-reveal__img {
     width: 100%;
@@ -186,4 +161,153 @@ html:not(.js) .o-gallery-track__item--small {
 
 html:not(.js) .o-work-gallery-scroll__anillo {
     display: none;
+}
+
+/* ============================================
+   MÓVIL Y TABLET TÁCTIL: galería vertical nativa
+   Mismo literal que MOBILE_GALLERY_QUERY (utils/viewport.ts).
+   El prefijo `html` gana a las reglas `html:not(.js)`.
+   ============================================ */
+@media (max-width: 48em), (pointer: coarse) and (max-width: 64em) {
+    html .o-work-gallery-scroll {
+        height: auto;
+    }
+
+    html .o-work-gallery-scroll__sticky {
+        position: static;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+        overflow: visible;
+        /* Hueco para la M y MENÚ */
+        padding: 4.75rem 0 3rem;
+    }
+
+    html .o-work-gallery-scroll__anillo {
+        display: none;
+    }
+
+    html #work-gallery-track-slot,
+    html .o-work-gallery-scroll .o-gallery-track,
+    html .o-work-gallery-scroll .o-gallery-track__files,
+    html #work-gallery-hero-slot,
+    html .o-work-gallery-scroll .o-hero-work-detail,
+    html .o-work-gallery-scroll .o-hero-work-detail__inner {
+        display: contents;
+    }
+
+    /* ── Portada + título superpuesto (comparten la fila 1) ── */
+    .o-work-gallery-scroll .o-hero-work-detail__heading {
+        grid-area: 1 / 1;
+        align-self: end;
+        z-index: 2;
+        gap: 0.75rem;
+        box-sizing: border-box;
+        /* Los 6rem superiores son solo fundido: el texto queda sobre >= 66% de negro */
+        padding: 6rem 1.25rem 1.25rem;
+        color: var(--c-white, #ffffff);
+        text-align: center;
+        background: linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.82),
+            rgba(0, 0, 0, 0.66) calc(100% - 6rem),
+            rgba(0, 0, 0, 0)
+        );
+        pointer-events: none;
+    }
+
+    .o-work-gallery-scroll #gallery-slot-0 {
+        grid-area: 1 / 1;
+    }
+
+    .o-work-gallery-scroll .o-hero-work-detail__description {
+        grid-area: 2 / 1;
+        padding: 1.75rem 1.5rem 0;
+        color: var(--c-black, #000000);
+    }
+
+    /* Portada horizontal: el título monta sobre el borde inferior, en negro */
+    .o-work-gallery-scroll--landscape .o-hero-work-detail__heading {
+        grid-area: 2 / 1;
+        margin-top: -2.5rem;
+        padding: 2.5rem 1.25rem 0;
+        color: var(--c-black, #000000);
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0),
+            rgba(255, 255, 255, 0.92) 2.5rem,
+            var(--c-white, #ffffff)
+        );
+    }
+
+    .o-work-gallery-scroll--landscape .o-hero-work-detail__description {
+        grid-area: 3 / 1;
+    }
+
+    /* La portada nunca supera la pantalla: el título se ve al entrar */
+    .o-work-gallery-scroll #gallery-slot-0 .a-image-reveal__frame {
+        max-height: calc(100svh - 4.75rem);
+    }
+
+    .o-work-gallery-scroll #gallery-slot-0 .a-image-reveal__img {
+        object-position: 50% 25%;
+    }
+
+    /* ── Fotos ── */
+    .o-work-gallery-scroll .o-gallery-track__item {
+        width: 100%;
+        height: auto;
+    }
+
+    .o-work-gallery-scroll .o-gallery-track__item + .o-gallery-track__item {
+        margin-top: 2rem;
+    }
+
+    .o-work-gallery-scroll .o-gallery-track__item > c-next-work {
+        display: block;
+        width: 100%;
+    }
+
+    .o-work-gallery-scroll .o-gallery-track__item--small {
+        width: 82%;
+    }
+
+    .o-work-gallery-scroll .o-gallery-track__item--small[data-side='end'] {
+        justify-self: end;
+    }
+
+    .o-work-gallery-scroll .o-gallery-track__item .a-image-reveal,
+    .o-work-gallery-scroll .o-gallery-track__item .a-image-reveal__frame {
+        width: 100%;
+        height: auto;
+    }
+
+    .o-work-gallery-scroll .o-gallery-track__item .a-image-reveal__parallax {
+        width: 100%;
+        height: 100%;
+        transform: none !important;
+    }
+
+    .o-work-gallery-scroll .o-gallery-track__item .a-image-reveal__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: none;
+    }
+}
+
+/* Móvil apaisado: título contenido para que quepa sobre la portada */
+@media (max-width: 48em) and (orientation: landscape), (pointer: coarse) and (max-width: 64em) and (orientation: landscape) {
+    .o-work-gallery-scroll .o-hero-work-detail__title.a-parallax-title {
+        font-size: min(var(--text-hero), calc(100cqi / var(--fit)), 13svh);
+    }
+
+    .o-work-gallery-scroll:not(.o-work-gallery-scroll--landscape) .o-hero-work-detail__heading {
+        padding-top: 3rem;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.66) calc(100% - 3rem), rgba(0, 0, 0, 0));
+    }
+
+    .o-work-gallery-scroll--landscape #gallery-slot-0 .a-image-reveal__frame {
+        max-height: calc(100svh - 11rem);
+    }
 }

@@ -1,9 +1,13 @@
 import { BasePage } from '../BasePage';
 import { scroll } from '@core/scroll';
 import { prefersReducedMotion } from '@utils/motion';
+import { MOBILE_GALLERY_QUERY } from '@utils/viewport';
 
 /** Max travel as a fraction of the frame; scale(1.08) in CSS covers it. */
 const PARALLAX_RANGE = 0.035;
+
+/** Horizontal parallax only makes sense while the gallery is a horizontal track. */
+const mobileGallery = window.matchMedia(MOBILE_GALLERY_QUERY);
 
 /** Snaps to device pixels to avoid sub-pixel shimmer. */
 const roundPx = (value: number): number => {
@@ -77,8 +81,14 @@ export class ResponsiveImage extends BasePage {
 
   private update = (): void => {
     if (!this.parallaxWrap) return;
-    const rect = this.getBoundingClientRect();
     const vertical = this.dataset.parallax === 'vertical';
+    if (!vertical && mobileGallery.matches) {
+      if (Number.isNaN(this.offset)) return;
+      this.offset = Number.NaN;
+      this.parallaxWrap.style.transform = '';
+      return;
+    }
+    const rect = this.getBoundingClientRect();
     const size = vertical ? rect.height : rect.width;
     const viewport = vertical ? window.innerHeight : window.innerWidth;
     const center = (vertical ? rect.top : rect.left) + size / 2;

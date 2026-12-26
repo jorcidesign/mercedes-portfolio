@@ -2,6 +2,7 @@
 import './NextWork.css';
 import ResponsiveImage from '@components/atoms/ResponsiveImage.astro';
 import { getImageSize } from '@utils/imageSize';
+import { MOBILE_GALLERY_SIZES } from '@utils/viewport';
 
 interface Props {
   nextWork?: { slug: string; title: string; imageUrl: string } | null;
@@ -23,7 +24,7 @@ const ratio = size ? Number((size.width / size.height).toFixed(4)) : 0.8;
         </div>
 
         <div class="m-next-work__image-area" id="next-work-img-slot">
-          <ResponsiveImage src={nextWork.imageUrl} alt={`Siguiente trabajo: ${nextWork.title}`} sizes={`calc(85vh * ${ratio})`} />
+          <ResponsiveImage src={nextWork.imageUrl} alt={`Siguiente trabajo: ${nextWork.title}`} sizes={`${MOBILE_GALLERY_SIZES}, calc(85vh * ${ratio})`} />
         </div>
       </a>
     </c-next-work>
