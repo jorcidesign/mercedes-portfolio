@@ -85,12 +85,12 @@ c-image.is-loaded .a-image-reveal__skeleton {
 /* Colchón de parallax: la imagen se escala y el marco recorta */
 c-image[data-parallax="vertical"] .a-image-reveal__img,
 c-image[data-parallax="horizontal"] .a-image-reveal__img {
-    transform: scale(1.2);
+    transform: scale(1.08);
 }
 
 .a-image-reveal--hover[data-parallax="vertical"]:hover .a-image-reveal__img,
 .a-image-reveal--hover[data-parallax="horizontal"]:hover .a-image-reveal__img {
-    transform: scale(1.25);
+    transform: scale(1.11);
 }
 
 c-image[data-parallax="none"] .a-image-reveal__img {

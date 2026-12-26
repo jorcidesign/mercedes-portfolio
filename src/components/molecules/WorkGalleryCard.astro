@@ -17,7 +17,7 @@ const { title, category, imageUrl, imageAlt, id } = work.data;
   <article class="m-work-gallery-card" id={`gallery-card-${id}`}>
     <a href={`/work/${work.id}`} class="m-work-gallery-card__link">
       <div class="m-work-gallery-card__media">
-        <ResponsiveImage src={imageUrl} alt={imageAlt} priority={priority} hoverZoom crop="4 / 5" sizes="(min-width:102.5em) 660px, (min-width:48em) calc(46vw - 100px), calc(100vw - 30px)" />
+        <ResponsiveImage src={imageUrl} alt={imageAlt} priority={priority} hoverZoom parallax="vertical" crop="4 / 5" sizes="(min-width:102.5em) 660px, (min-width:48em) calc(46vw - 100px), calc(100vw - 30px)" />
       </div>
   
       <div class="m-work-gallery-card__info">

@@ -1,17 +1,24 @@
 import { BasePage } from '../BasePage';
+import { scroll } from '@core/scroll';
 import { prefersReducedMotion } from '@utils/motion';
+
+/** Max travel as a fraction of the frame; scale(1.08) in CSS covers it. */
+const PARALLAX_RANGE = 0.035;
+
+/** Snaps to device pixels to avoid sub-pixel shimmer. */
+const roundPx = (value: number): number => {
+  const dpr = window.devicePixelRatio || 1;
+  return Math.round(value * dpr) / dpr;
+};
 
 /**
  * `<c-image>`: marks the image as loaded (also when it is already cached or
- * fails) and runs the optional parallax with rAF + IntersectionObserver.
+ * fails) and runs the optional parallax from the shared scroll loop, only while visible.
  */
 export class ResponsiveImage extends BasePage {
   private parallaxWrap: HTMLElement | null = null;
-  private observer: IntersectionObserver | null = null;
-  private rafId = 0;
-  private visible = false;
-  private viewportH = 0;
-  private viewportW = 0;
+  private offset = Number.NaN;
+  private subscribed = false;
 
   protected override onEnter(): void {
     this.initLoadState();
@@ -47,47 +54,42 @@ export class ResponsiveImage extends BasePage {
     this.parallaxWrap = this.querySelector<HTMLElement>('.a-image-reveal__parallax');
     if (!this.parallaxWrap) return;
 
-    this.viewportH = window.innerHeight;
-    this.viewportW = window.innerWidth;
-    const onResize = (): void => {
-      this.viewportH = window.innerHeight;
-      this.viewportW = window.innerWidth;
-    };
-    window.addEventListener('resize', onResize, { passive: true });
-
-    this.observer = new IntersectionObserver(
-      (entries) => {
-        this.visible = entries.some((entry) => entry.isIntersecting);
-        cancelAnimationFrame(this.rafId);
-        this.rafId = 0;
-        if (this.visible) this.rafId = requestAnimationFrame(this.loop);
-      },
+    const observer = new IntersectionObserver(
+      (entries) => this.setSubscribed(entries.some((entry) => entry.isIntersecting)),
       { rootMargin: '100px' },
     );
-    this.observer.observe(this);
+    observer.observe(this);
 
     this.addCleanup(() => {
-      window.removeEventListener('resize', onResize);
-      this.observer?.disconnect();
-      this.observer = null;
-      cancelAnimationFrame(this.rafId);
-      this.rafId = 0;
+      observer.disconnect();
+      this.setSubscribed(false);
+      this.offset = Number.NaN;
       if (this.parallaxWrap) this.parallaxWrap.style.transform = '';
     });
   }
 
-  private loop = (): void => {
-    if (!this.visible || !this.parallaxWrap) return;
-    const rect = this.getBoundingClientRect();
+  private setSubscribed(active: boolean): void {
+    if (active === this.subscribed) return;
+    this.subscribed = active;
+    if (active) scroll.onUpdate(this.update);
+    else scroll.offUpdate(this.update);
+  }
 
-    if (this.dataset.parallax === 'vertical') {
-      const progress = (rect.top + rect.height / 2 - this.viewportH / 2) / (this.viewportH / 2 + rect.height / 2);
-      this.parallaxWrap.style.transform = `translate3d(0, ${progress * 10}%, 0)`;
-    } else {
-      const progress = (rect.left + rect.width / 2 - this.viewportW / 2) / (this.viewportW / 2 + rect.width / 2);
-      this.parallaxWrap.style.transform = `translate3d(${progress * 10}%, 0, 0)`;
-    }
-    this.rafId = requestAnimationFrame(this.loop);
+  private update = (): void => {
+    if (!this.parallaxWrap) return;
+    const rect = this.getBoundingClientRect();
+    const vertical = this.dataset.parallax === 'vertical';
+    const size = vertical ? rect.height : rect.width;
+    const viewport = vertical ? window.innerHeight : window.innerWidth;
+    const center = (vertical ? rect.top : rect.left) + size / 2;
+    const progress = Math.max(-1, Math.min(1, (center - viewport / 2) / (viewport / 2 + size / 2)));
+
+    const offset = roundPx(progress * PARALLAX_RANGE * size);
+    if (offset === this.offset) return;
+    this.offset = offset;
+    this.parallaxWrap.style.transform = vertical
+      ? `translate3d(0, ${offset}px, 0)`
+      : `translate3d(${offset}px, 0, 0)`;
   };
 }
 

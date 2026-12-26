@@ -1,6 +1,7 @@
 import { initThemeSync } from '@stores/theme';
 import { currentPath, footerVisible } from '@stores/router';
 import { normalizePath } from '@utils/path';
+import { prefersReducedMotion } from '@utils/motion';
 import { scroll } from './scroll';
 import { initRouter } from './router';
 
@@ -40,4 +41,9 @@ export function initApp(): void {
   footerVisible.subscribe((visible) => {
     document.documentElement.dataset.footer = visible ? 'visible' : 'hidden';
   });
+
+  // WebGL hover effect: desktop pointers only, never with reduced motion.
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion()) {
+    void import('@/graphics/HoverDistortion').then(({ initHoverDistortion }) => initHoverDistortion());
+  }
 }
