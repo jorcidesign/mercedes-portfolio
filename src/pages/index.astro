@@ -3,10 +3,17 @@ import '@styles/pages/home.css';
 import Layout from '@layouts/Layout.astro';
 import HeroMain from '@components/organisms/HeroMain.astro';
 import WorkGalleryHome from '@components/organisms/WorkGalleryHome.astro';
-import { getFeaturedWorks, getFooterData, getHeroImages, getSocials } from '@utils/content';
+import BrandUniverse from '@components/organisms/BrandUniverse.astro';
+import { getFeaturedWorks, getFooterData, getHeroImages, getSocials, getVentures } from '@utils/content';
 import { jsonLd, siteOrigin } from '@utils/jsonld';
 
-const [works, heroImages, footer, socials] = await Promise.all([getFeaturedWorks(), getHeroImages(), getFooterData(), getSocials()]);
+const [works, heroImages, footer, socials, ventures] = await Promise.all([
+  getFeaturedWorks(),
+  getHeroImages(),
+  getFooterData(),
+  getSocials(),
+  getVentures(),
+]);
 const origin = siteOrigin(Astro.site);
 const sameAs = socials.map((s) => s.url);
 
@@ -35,6 +42,12 @@ const structuredData = jsonLd({
       areaServed: 'Lima, Perú',
       founder: { '@id': `${origin}/#person` },
       sameAs,
+      subOrganization: ventures.map((venture) => ({
+        '@type': 'Organization',
+        name: venture.name,
+        description: venture.description,
+        url: venture.url,
+      })),
     },
   ],
 });
@@ -50,5 +63,6 @@ const structuredData = jsonLd({
   <div class="p-home" id="page-home">
     <HeroMain />
     <WorkGalleryHome works={works} />
+    <BrandUniverse ventures={ventures} />
   </div>
 </Layout>

@@ -48,6 +48,23 @@ export async function getSocials(): Promise<SocialItem[]> {
   return [...items].sort((a, b) => a.order - b.order);
 }
 
+export interface Venture {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  url: string;
+  image?: string | undefined;
+  imageAlt?: string | undefined;
+  order: number;
+}
+
+export async function getVentures(): Promise<Venture[]> {
+  const entry = await getEntry('site', 'ventures');
+  const ventures = entry && 'ventures' in entry.data ? entry.data.ventures : [];
+  return [...ventures].sort((a, b) => a.order - b.order);
+}
+
 export function formatWorkDate(date: string): string {
   const parsed = new Date(`${date}T00:00:00Z`);
   if (Number.isNaN(parsed.getTime())) return date;

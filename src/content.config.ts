@@ -65,6 +65,21 @@ const site = defineCollection({
         z.object({ id: z.number(), name: z.string(), url: z.url(), order: z.number() }),
       ),
     }),
+    // Ventures. TODO(jorge): fotos y copy definitivo.
+    z.object({
+      ventures: z.array(
+        z.object({
+          id: z.string(),
+          name: z.string(),
+          tagline: z.string(),
+          description: z.string(),
+          url: z.url(),
+          image: z.url().optional(),
+          imageAlt: z.string().optional(),
+          order: z.number(),
+        }),
+      ),
+    }),
   ]),
 });
 

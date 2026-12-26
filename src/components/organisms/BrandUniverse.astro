@@ -1,0 +1,39 @@
+---
+import './BrandUniverse.css';
+import NavLink from '@components/atoms/NavLink.astro';
+import ResponsiveImage from '@components/atoms/ResponsiveImage.astro';
+import type { Venture } from '@utils/content';
+
+/* TODO(jorge): fotos (`image` / `imageAlt` en site/ventures.json) y copy definitivo de cada marca. */
+
+interface Props {
+  ventures: Venture[];
+}
+
+const { ventures } = Astro.props;
+---
+
+{
+  ventures.length > 0 && (
+    <section class="o-brand-universe" aria-labelledby="brand-universe-title">
+      <div class="o-brand-universe__container">
+        <h2 class="o-brand-universe__title" id="brand-universe-title">Universo Mercedes</h2>
+        <ul class="o-brand-universe__list">
+          {ventures.map((venture) => (
+            <li class="o-brand-universe__item">
+              {venture.image && (
+                <ResponsiveImage src={venture.image} alt={venture.imageAlt ?? venture.name} crop="4 / 3" sizes="(min-width: 48em) 45vw, 100vw" />
+              )}
+              <span class="o-brand-universe__tag">{venture.tagline}</span>
+              <h3 class="o-brand-universe__name">{venture.name}</h3>
+              <p class="o-brand-universe__desc">{venture.description}</p>
+              <div class="o-brand-universe__link">
+                <NavLink text="Visitar ↗" href={venture.url} ariaLabel={`Visitar ${venture.name} (se abre en una pestaña nueva)`} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

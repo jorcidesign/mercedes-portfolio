@@ -180,3 +180,16 @@
         bottom: var(--space-4);
     }
 }
+
+/* Marcas hermanas: grupo discreto bajo el menú */
+.o-nav-drawer__ventures {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+    opacity: 0.6;
+}
+
+.o-nav-drawer__ventures .a-nav-link {
+    width: auto;
+}

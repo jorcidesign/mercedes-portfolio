@@ -3,6 +3,7 @@ import './NavDrawer.css';
 import SplitMenuLink from '@components/atoms/SplitMenuLink.astro';
 import NavLink from '@components/atoms/NavLink.astro';
 import { getEntry } from 'astro:content';
+import { getVentures } from '@utils/content';
 
 const mainMenu = [
   { text: 'INICIO', href: '/' },
@@ -12,6 +13,7 @@ const mainMenu = [
   { text: 'CONTACTO', href: '/contact' },
 ];
 
+const ventures = await getVentures();
 const social = await getEntry('site', 'social');
 const socials = social && 'items' in social.data ? [...social.data.items].sort((a, b) => a.order - b.order) : [];
 ---
@@ -24,6 +26,9 @@ const socials = social && 'items' in social.data ? [...social.data.items].sort((
           <li class="o-nav-drawer__item"><SplitMenuLink text={item.text} href={item.href} /></li>
         ))}
       </ul>
+      <div class="o-nav-drawer__ventures" role="group" aria-label="Universo Mercedes">
+        {ventures.map((v) => <NavLink text={`${v.name} ↗`} href={v.url} variant="basic" />)}
+      </div>
     </nav>
 
     <footer class="o-nav-drawer__footer">

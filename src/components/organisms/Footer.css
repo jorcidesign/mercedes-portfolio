@@ -156,3 +156,20 @@
         margin-bottom: var(--space-20);
     }
 }
+
+/* Marcas hermanas */
+.o-footer__ventures {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-4) var(--space-8);
+    margin-top: var(--space-8);
+}
+
+.o-footer__ventures .o-footer__label {
+    margin-bottom: 0;
+}
+
+.o-footer__ventures .a-nav-link {
+    width: auto;
+}

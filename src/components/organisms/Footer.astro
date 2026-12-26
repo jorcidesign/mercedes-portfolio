@@ -2,6 +2,7 @@
 import './Footer.css';
 import NavLink from '@components/atoms/NavLink.astro';
 import { getEntry } from 'astro:content';
+import { getVentures } from '@utils/content';
 
 const menuItems = [
   { text: 'Portafolio', href: '/work' },
@@ -10,6 +11,7 @@ const menuItems = [
   { text: 'Contacto', href: '/contact' },
 ];
 
+const ventures = await getVentures();
 const footerEntry = await getEntry('site', 'footer');
 const socialEntry = await getEntry('site', 'social');
 const footer = footerEntry && 'visionText' in footerEntry.data ? footerEntry.data : null;
@@ -57,6 +59,11 @@ const socials = socialEntry && 'items' in socialEntry.data ? [...socialEntry.dat
         </nav>
       </div>
     </div>
+
+    <nav class="o-footer__ventures" aria-label="Universo Mercedes">
+      <span class="o-footer__label">UNIVERSO MERCEDES</span>
+      {ventures.map((v) => <NavLink text={`${v.name} ↗`} href={v.url} variant="basic" />)}
+    </nav>
 
     <div class="o-footer__copyright">
       <p>© MERCEDES ASTORIMA {new Date().getFullYear()}. SITIO BY ASTOSTUDIOS.CO INSPIRADO EN EVAGHER - BURUNDANGA STUDIOS</p>

@@ -8,9 +8,10 @@ interface Props {
   variant?: 'stacked' | 'basic';
   forceTheme?: 'light' | 'dark';
   target?: string;
+  ariaLabel?: string;
 }
 
-const { text, href = '#', variant = 'basic', forceTheme, target } = Astro.props;
+const { text, href = '#', variant = 'basic', forceTheme, target, ariaLabel } = Astro.props;
 
 const isExternal = /^(https?:|mailto:|tel:)/.test(href);
 const targetAttr = target ?? (isExternal ? '_blank' : undefined);
@@ -25,6 +26,7 @@ const active = !isExternal && href !== '#' && normalizePath(href) === normalizeP
   href={href}
   target={targetAttr}
   rel={rel}
+  aria-label={ariaLabel}
   class:list={['a-nav-link', `a-nav-link--${variant}`, theme && `theme-${theme}`, { 'is-active': active }]}
   data-theme-aware={themeAware ? '' : undefined}
   data-nav-href={isExternal ? undefined : href}

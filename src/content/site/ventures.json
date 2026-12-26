@@ -1,0 +1,20 @@
+{
+  "ventures": [
+    {
+      "id": "academy",
+      "name": "Academy",
+      "tagline": "Formación",
+      "description": "Formación en maquillaje y peinado profesional",
+      "url": "https://academy.mercedesastorima.com",
+      "order": 1
+    },
+    {
+      "id": "mechitasparks",
+      "name": "MechitaSparks",
+      "tagline": "Eventos",
+      "description": "Barra de belleza móvil para eventos en Lima, Perú",
+      "url": "https://mechitasparks.mercedesastorima.com",
+      "order": 2
+    }
+  ]
+}
