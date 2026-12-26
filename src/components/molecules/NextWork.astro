@@ -15,10 +15,11 @@ const ratio = size ? Number((size.width / size.height).toFixed(4)) : 0.8;
 {
   nextWork && (
     <c-next-work>
-      <a href={`/work/${nextWork.slug}`} class="m-next-work" id="next-work-trigger">
+      <a href={`/work/${nextWork.slug}`} class="m-next-work" id="next-work-trigger" style="--pull-progress: 0">
         <div class="m-next-work__text-area">
           <h2 class="m-next-work__label">Siguiente<br />Trabajo</h2>
           <p class="m-next-work__title">{nextWork.title}</p>
+          <span class="m-next-work__progress" aria-hidden="true"></span>
         </div>
 
         <div class="m-next-work__image-area" id="next-work-img-slot">

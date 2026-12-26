@@ -1,9 +1,8 @@
 /**
  * ScrollOrchestrator
- * Scroll math for the "tube and lid" effect: the hero rises, then the track
- * moves horizontally. Driven by the Lenis wrapper (`scroll.ts`).
- * It starts immediately and recalculates dimensions whenever the track resizes,
- * an image loads or fonts finish loading, so it works with skeleton loading.
+ * Scroll math for the "tube and lid" effect: the sticky box stays pinned natively
+ * via `position: sticky; top: 0`, while the hero rises and the track slides horizontally.
+ * Driven by Lenis (`scroll.ts`) with zero JS vertical compensation (no vertical wobble).
  */
 
 import { scroll } from './scroll';
@@ -19,6 +18,8 @@ export interface OrchestratorOptions {
   onTrackEnd?: () => void;
   onTrackEndThreshold?: number;
 }
+
+const roundPx = (value: number): number => Math.round(value * 100) / 100;
 
 export class ScrollOrchestrator {
   private els: OrchestratorElements;
@@ -52,6 +53,8 @@ export class ScrollOrchestrator {
 
   init(): void {
     this.calculateDimensions();
+    // Always sync immediately so entering a slug never shows stale/mid-track offsets.
+    this.syncWithScroll(scroll.current);
     this.bindResize();
     this.bindImages();
     this.bindEvents();
@@ -68,6 +71,7 @@ export class ScrollOrchestrator {
     this.unbindEvents();
     this.resizeObserver?.disconnect();
     this.resizeObserver = null;
+    window.removeEventListener('resize', this.onWindowResize);
     this.imageListeners.forEach(({ img, handler }) => {
       img.removeEventListener('load', handler);
       img.removeEventListener('error', handler);
@@ -80,7 +84,7 @@ export class ScrollOrchestrator {
   // ── Dimensions ────────────────────────────────────────────
 
   private getViewportHeight(): number {
-    return window.visualViewport?.height ?? window.innerHeight;
+    return this.els.stickyBox.clientHeight || window.innerHeight;
   }
 
   private calculateDimensions(): void {
@@ -88,27 +92,36 @@ export class ScrollOrchestrator {
     const vh = this.getViewportHeight();
     const rect = root.getBoundingClientRect();
 
-    this.componentTopStart = rect.top + window.scrollY;
+    // Use the exact same coordinate space as `syncWithScroll`.
+    this.componentTopStart = rect.top + scroll.current;
     this.heroRiseDistance = vh;
     this.trackMoveDistance = Math.max(track.scrollWidth - window.innerWidth, 0);
 
-    root.style.height = `${this.heroRiseDistance + this.trackMoveDistance + vh}px`;
-    scroll.resize();
+    const nextHeight = Math.round(this.heroRiseDistance + this.trackMoveDistance + vh);
+    if (root.style.height !== `${nextHeight}px`) {
+      root.style.height = `${nextHeight}px`;
+      scroll.resize();
+    }
   }
 
   private scheduleRecalc(delay: number): void {
     if (this.destroyed) return;
     if (this.recalcTimer !== null) window.clearTimeout(this.recalcTimer);
     this.recalcTimer = window.setTimeout(() => {
+      if (this.destroyed) return;
       this.hasTriggeredEnd = false;
       this.calculateDimensions();
+      this.syncWithScroll(scroll.current);
     }, delay);
   }
 
+  private onWindowResize = (): void => this.scheduleRecalc(120);
+
   private bindResize(): void {
-    this.resizeObserver = new ResizeObserver(() => this.scheduleRecalc(150));
+    // Only observe the track — observing `root` would loop on `root.style.height`.
+    this.resizeObserver = new ResizeObserver(() => this.scheduleRecalc(120));
     this.resizeObserver.observe(this.els.track);
-    this.resizeObserver.observe(this.els.root);
+    window.addEventListener('resize', this.onWindowResize, { passive: true });
   }
 
   private bindImages(): void {
@@ -180,18 +193,14 @@ export class ScrollOrchestrator {
   private onWheel = (e: WheelEvent): void => {
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
     if (e.cancelable) e.preventDefault();
-    scroll.scrollTo(scroll.target + e.deltaX);
+    scroll.scrollTo(scroll.target + e.deltaX, { immediate: true });
   };
 
   // ── Per-frame sync ────────────────────────────────────────
 
   private syncWithScroll = (currentScroll: number): void => {
-    const { stickyBox, heroLid, track } = this.els;
+    const { heroLid, track } = this.els;
     const progress = currentScroll - this.componentTopStart;
-
-    const maxScrollDist = this.heroRiseDistance + this.trackMoveDistance;
-    const tubeY = Math.min(Math.max(progress, 0), maxScrollDist);
-    stickyBox.style.transform = `translate3d(0, ${tubeY}px, 0)`;
 
     if (progress <= 0) {
       heroLid.style.transform = 'translate3d(0, 0, 0)';
@@ -199,11 +208,11 @@ export class ScrollOrchestrator {
       return;
     }
 
-    const heroY = Math.min(progress, this.heroRiseDistance);
+    const heroY = roundPx(Math.min(progress, this.heroRiseDistance));
     heroLid.style.transform = `translate3d(0, -${heroY}px, 0)`;
 
     const trackX = Math.max(progress - this.heroRiseDistance, 0);
-    const trackXClamped = Math.min(trackX, this.trackMoveDistance);
+    const trackXClamped = roundPx(Math.min(trackX, this.trackMoveDistance));
     track.style.transform = `translate3d(-${trackXClamped}px, 0, 0)`;
 
     if (!this.hasTriggeredEnd && trackX >= this.trackMoveDistance - this.opts.onTrackEndThreshold) {

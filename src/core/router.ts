@@ -63,8 +63,11 @@ export function initRouter(): Swup {
   });
 
   instance.hooks.on('page:view', (visit) => {
+    const destPath = normalizePath(new URL(visit.to.url, window.location.origin).pathname);
+    const shouldRestore = visit.history.popstate && !isWorkDetailPath(destPath);
+    if (!shouldRestore) scroll.reset();
     scroll.resize();
-    if (visit.history.popstate) {
+    if (shouldRestore) {
       const saved = scrollPositions.get(visit.to.url);
       if (saved !== undefined) scroll.scrollTo(saved, { immediate: true });
     }

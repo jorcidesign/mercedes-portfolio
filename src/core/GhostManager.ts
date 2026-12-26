@@ -1,7 +1,7 @@
 import { prefersReducedMotion } from '@utils/motion';
 
 const FRAME_SELECTOR = '.a-image-reveal__frame';
-const DURATION_MS = 800;
+const DURATION_MS = 650;
 const EASING = 'cubic-bezier(0.76, 0, 0.24, 1)';
 const CAPTURE_TIMEOUT_MS = 8000;
 const DECODE_TIMEOUT_MS = 400;

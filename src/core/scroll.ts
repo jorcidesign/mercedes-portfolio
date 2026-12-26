@@ -82,10 +82,14 @@ class ScrollController {
     }
   }
 
-  /** Jumps to the top without animation. */
+  /** Jumps to the top without animation and clears any pending inertia. */
   reset(): void {
-    this.scrollTo(0, { immediate: true });
-    window.scrollTo(0, 0);
+    if (this.lenis) {
+      this.lenis.stop();
+      this.lenis.scrollTo(0, { immediate: true, force: true });
+      if (this.locks === 0) this.lenis.start();
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   /** Recomputes the scroll limit after the layout changed. */

@@ -15,21 +15,28 @@ const bottomText = words.slice(1).join(' ');
 ---
 
 <section class="o-hero-work-detail">
-  <div class="o-hero-work-detail__container">
-    <div class="o-hero-work-detail__grid">
-      <div class="o-hero-work-detail__text-col">
-        <h1 class="o-hero-work-detail__titles u-heading">
+  <div class="o-hero-work-detail__inner">
+    <h1 class="o-hero-work-detail__titles u-heading">
+      <span class="o-hero-work-detail__mask">
+        <span class="o-hero-work-detail__reveal o-hero-work-detail__reveal--line-1">
           <ParallaxTitle text={topText} tag="span" font="sans" speed={0.15} align="center" class="o-hero-work-detail__title" />
-          {bottomText && <ParallaxTitle text={bottomText} tag="span" font="serif" fontStyle="italic" speed={0.05} align="center" class="o-hero-work-detail__title" />}
-        </h1>
+        </span>
+      </span>
+      {bottomText && (
+        <span class="o-hero-work-detail__mask">
+          <span class="o-hero-work-detail__reveal o-hero-work-detail__reveal--line-2">
+            <ParallaxTitle text={bottomText} tag="span" font="serif" fontStyle="italic" speed={0.05} align="center" class="o-hero-work-detail__title o-hero-work-detail__title--bottom" />
+          </span>
+        </span>
+      )}
+    </h1>
 
-        <span class="o-hero-work-detail__category">{category} · <time datetime={date}>{formatWorkDate(date)}</time></span>
-        <div class="o-hero-work-detail__desc-wrapper">
-          <p class="o-hero-work-detail__description">{description}</p>
-        </div>
-      </div>
+    <span class="o-hero-work-detail__category o-hero-work-detail__reveal o-hero-work-detail__reveal--meta">
+      {category} · <time datetime={date}>{formatWorkDate(date)}</time>
+    </span>
 
-      <div class="o-hero-work-detail__empty-col"></div>
-    </div>
+    <p class="o-hero-work-detail__description o-hero-work-detail__reveal o-hero-work-detail__reveal--desc">
+      {description}
+    </p>
   </div>
 </section>

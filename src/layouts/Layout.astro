@@ -61,6 +61,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     />
 
     <script is:inline>
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       document.documentElement.classList.add('js');
       // Preloader: first visit of the session only, never with reduced motion.
       try {

@@ -1,12 +1,14 @@
+/* ============================================
+   HERO WORK DETAIL — Portada + entrada editorial
+   ============================================ */
+
 .o-hero-work-detail {
     width: 100%;
     height: 100%;
-    /* ocupa el 100vh del slot padre, no el suyo propio */
     display: flex;
     align-items: center;
-    color: var(--c-black, #000000);
     justify-content: center;
-    /* background-color: var(--c-white, #ffffff); */
+    color: var(--c-black, #000000);
     padding: 0 4vw;
     text-align: center;
     overflow: hidden;
@@ -16,67 +18,163 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2rem;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
     max-width: 1200px;
+    width: 100%;
+    transition: opacity 280ms var(--ease-in-out-quart), transform 360ms var(--ease-in-out-quart);
 }
 
-/* 🔥 Bloque extra para apilar los dos ParallaxTitle correctamente */
+/* Salida suave al avanzar al siguiente slug */
+.o-work-gallery-scroll.is-exiting .o-hero-work-detail__inner {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0);
+}
+
+/* ── Títulos con máscara de entrada separada de ParallaxTitle ── */
 .o-hero-work-detail__titles {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0;
+    width: 100%;
+}
+
+.o-hero-work-detail__mask {
+    display: block;
+    overflow: hidden;
+    padding-block: 0.06em;
+    max-width: 100%;
 }
 
 .o-hero-work-detail__title {
-    font-family: var(--font-display);
     font-size: clamp(2rem, 11vw, 3.5rem);
-    line-height: 0.92;
+    line-height: 0.94;
     letter-spacing: clamp(-0.02em, -0.01em, 0em);
     text-transform: uppercase;
     margin: 0;
 }
 
-#hero-detail-slot-bottom .o-hero-work-detail__title {
-    font-size: clamp(2.5rem, 12vw, 5rem);
+.o-hero-work-detail__title--bottom {
+    font-size: clamp(2.1rem, 9.5vw, 4.4rem);
     white-space: normal;
 }
 
 @media (min-width: 480px) {
     .o-hero-work-detail__title {
-        font-size: clamp(3.5rem, 9vw, 6rem);
+        font-size: clamp(3.2rem, 8.5vw, 5.5rem);
+    }
+
+    .o-hero-work-detail__title--bottom {
+        font-size: clamp(3.4rem, 8.5vw, 5.8rem);
     }
 }
 
 @media (min-width: 768px) {
     .o-hero-work-detail__title {
-        font-size: clamp(6rem, 8vw, 10rem);
+        font-size: clamp(4.8rem, 7.6vw, 8.5rem);
+    }
+
+    .o-hero-work-detail__title--bottom {
+        font-size: clamp(4.6rem, 7vw, 8rem);
     }
 }
 
-@media (min-width: 900px) {
-    #hero-detail-slot-bottom .o-hero-work-detail__title {
-        white-space: nowrap;
-        overflow: visible;
-        font-size: clamp(6rem, 8vw, 10rem);
+@media (min-width: 1024px) {
+    .o-hero-work-detail__title {
+        font-size: clamp(5.5rem, 7.8vw, 9.5rem);
+    }
+
+    .o-hero-work-detail__title--bottom {
+        font-size: clamp(5.2rem, 7.2vw, 8.8rem);
     }
 }
 
 .o-hero-work-detail__category {
+    display: inline-block;
     font-family: var(--font-sans);
-    font-size: clamp(0.65rem, 1.5vw, 0.85rem);
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    /* tracking-widest */
+    font-size: clamp(0.65rem, 1.5vw, 0.8rem);
+    font-weight: 600;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     text-align: center;
+    opacity: 0.72;
 }
 
 .o-hero-work-detail__description {
     font-family: var(--font-serif);
-    font-size: clamp(1rem, 2.5vw, 1.25rem);
-    line-height: 1.4;
-    max-width: 65ch;
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    line-height: 1.45;
+    max-width: 58ch;
     margin: 0 auto;
     text-align: center;
+}
+
+/* ── Coreografía de entrada editorial (solo con JS y sin reduced-motion) ── */
+.js .o-hero-work-detail__reveal {
+    display: block;
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.js .o-hero-work-detail__reveal--line-1 {
+    transform: translate3d(0, 108%, 0);
+    animation: hero-detail-mask-in 680ms var(--ease-out-expo) 80ms forwards;
+}
+
+.js .o-hero-work-detail__reveal--line-2 {
+    transform: translate3d(0, 108%, 0);
+    animation: hero-detail-mask-in 720ms var(--ease-out-expo) 170ms forwards;
+}
+
+.js .o-hero-work-detail__reveal--meta {
+    transform: translate3d(0, 14px, 0);
+    animation: hero-detail-fade-up 520ms var(--ease-out-expo) 270ms forwards;
+}
+
+.js .o-hero-work-detail__reveal--desc {
+    transform: translate3d(0, 18px, 0);
+    animation: hero-detail-fade-up 580ms var(--ease-out-expo) 350ms forwards;
+}
+
+@keyframes hero-detail-mask-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 108%, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes hero-detail-fade-up {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 16px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js .o-hero-work-detail__reveal {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        will-change: auto;
+    }
+
+    .o-hero-work-detail__inner {
+        transition: none;
+    }
+}
+
+html:not(.js) .o-hero-work-detail__reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
 }
