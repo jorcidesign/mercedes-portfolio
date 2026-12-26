@@ -24,7 +24,7 @@ Código, commits e identificadores en inglés. Comunicación con el usuario en e
 - **Estado reactivo**: `nanostores` (`atom`, `computed`)
 - **Navegación SPA-like**: `swup` (`@swup/preload-plugin`, `@swup/head-plugin`, `@swup/scripts-plugin`)
 - **Scroll y animación**: `lenis` + `ScrollOrchestrator` (galería horizontal en `/work/:slug`) + `rAF` / CSS transitions
-- **Gráficos y media**: SVG estático (`SignatureMark`, `Preloader`), Cloudinary (`src/utils/cloudinary.ts`)
+- **Gráficos y media**: `ogl` (hover WebGL ligero cargado con `import()` dinámico en desktop), Cloudinary (`src/utils/cloudinary.ts`)
 - **Contenido**: Astro Content Collections (`src/content.config.ts` + Zod) con JSON
 - **SEO**: `@astrojs/sitemap`, canonical, Open Graph, Twitter Cards, JSON-LD (`Person`/`LocalBusiness`, `Service`, `CreativeWork`)
 - **Contacto**: Web3Forms vía `PUBLIC_WEB3FORMS_ACCESS_KEY`

@@ -32,7 +32,8 @@ export class ServiceStack extends BasePage {
       const index = link ? this.links.indexOf(link) : -1;
       if (index < 0) return;
       e.preventDefault();
-      scroll.scrollTo(this.naturalTop(index));
+      const headerOffset = this.stacked.matches ? 0 : Math.max(document.querySelector<HTMLElement>('.o-header-global')?.offsetHeight ?? 88, 88);
+      scroll.scrollTo(this.naturalTop(index) - headerOffset);
     };
     this.addEventListener('click', onClick);
     scroll.onUpdate(this.update);
