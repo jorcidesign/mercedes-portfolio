@@ -3,6 +3,7 @@ import '@styles/pages/about.css';
 import Layout from '@layouts/Layout.astro';
 import ParallaxTitle from '@components/atoms/ParallaxTitle.astro';
 import ResponsiveImage from '@components/atoms/ResponsiveImage.astro';
+import SignatureMark from '@components/atoms/SignatureMark.astro';
 import { getEntry } from 'astro:content';
 import { getSocials } from '@utils/content';
 import { jsonLd, siteOrigin } from '@utils/jsonld';
@@ -79,6 +80,7 @@ const structuredData = jsonLd({
           </>
         ))
       }
+      <SignatureMark />
     </div>
   </div>
 </Layout>

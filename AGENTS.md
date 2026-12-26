@@ -10,7 +10,7 @@ Portafolio oficial de **Mercedes Astorima** (`https://mercedesastorima.com`), es
 Prioridades, en orden:
 1. **SEO y rendimiento**: HTML estático completo desde SSG (Astro), Core Web Vitals, imágenes optimizadas (Cloudinary `f_auto,q_auto,w_*` + `srcset` + LQIP + skeleton loading anti-CLS).
 2. **Accesibilidad**: `prefers-reduced-motion`, semántica HTML (un único `<h1>` por página), contraste AA, navegación por teclado y texto visible aunque JS falle.
-3. **Experiencia creativa y motion**: transiciones editoriales fluidas (`swup` + `TransitionManager` + `GhostManager`), `lenis`, `HeroIntro` (cortina + Canvas 2D + SVG signature + WebGL displacement), `ScrollOrchestrator` y `CustomCursor`.
+3. **Experiencia creativa y motion**: transiciones editoriales fluidas (`swup` + `TransitionManager` + `GhostManager`), `lenis`, un `Preloader` CSS mínimo (650 ms, primera visita), `ScrollOrchestrator` y `CustomCursor`.
 4. **Contenido desacoplado**: Astro Content Collections (`src/content/` + `src/content.config.ts` validado con Zod).
 
 Idioma del sitio: `es` (`lang="es"`, `og:locale="es_PE"`).
@@ -24,7 +24,7 @@ Código, commits e identificadores en inglés. Comunicación con el usuario en e
 - **Estado reactivo**: `nanostores` (`atom`, `computed`)
 - **Navegación SPA-like**: `swup` (`@swup/preload-plugin`, `@swup/head-plugin`, `@swup/scripts-plugin`)
 - **Scroll y animación**: `lenis` + `ScrollOrchestrator` (galería horizontal en `/work/:slug`) + `rAF` / CSS transitions
-- **Gráficos y media**: WebGL nativo (`HeroCanvas`), Canvas 2D (`HeroTextCanvas`), SVG mask (`SignatureDraw`), Cloudinary (`src/utils/cloudinary.ts`)
+- **Gráficos y media**: SVG estático (`SignatureMark`, `Preloader`), Cloudinary (`src/utils/cloudinary.ts`)
 - **Contenido**: Astro Content Collections (`src/content.config.ts` + Zod) con JSON
 - **SEO**: `@astrojs/sitemap`, canonical, Open Graph, Twitter Cards, JSON-LD (`Person`/`LocalBusiness`, `Service`, `CreativeWork`)
 - **Contacto**: Web3Forms vía `PUBLIC_WEB3FORMS_ACCESS_KEY`
@@ -50,9 +50,9 @@ src/
 ├── layouts/      Layout.astro: shell HTML lang="es", SEO/OG/JSON-LD, fuentes y singletons persistentes.
 ├── components/
 │   ├── BasePage.ts   clase base HTMLElement para páginas (onEnter, onLeave, cleanup)
-│   ├── atoms/        ResponsiveImage (skeleton + LQIP + parallax), ParallaxTitle, SignatureDraw, CustomCursor, HeroCanvas, HeroTextCanvas, etc.
-│   ├── molecules/    WorkCard, ServiceCard, ContactForm, LogoCurtain, NextWork, etc.
-│   └── organisms/    HeaderGlobal, NavDrawer, Footer, HeroIntro, HeroMain, WorkGalleryHome/Section/Scroll, ServiceStack
+│   ├── atoms/        ResponsiveImage (skeleton + LQIP + parallax), ParallaxTitle, SignatureMark, CustomCursor, Preloader, etc.
+│   ├── molecules/    WorkCard, ServiceCard, ContactForm, NextWork, etc.
+│   └── organisms/    HeaderGlobal, NavDrawer, Footer, HeroMain, WorkGalleryHome/Section/Scroll, ServiceStack
 ├── core/         singletons transversales: router (Swup), scroll (Lenis), ScrollOrchestrator, GhostManager, TransitionManager
 ├── stores/       estado reactivo ligero con nanostores (theme, router)
 ├── content/      DATOS (works, services, about, site) validados con src/content.config.ts
@@ -63,7 +63,7 @@ src/
 Reglas de organización:
 - Las páginas deben renderizar **todo el texto, imágenes base y enlaces en HTML estático**. Prohibido bloquear la navegación con `new Image()` preload gates antes de revelar una página.
 - Toda imagen remota de Cloudinary pasa por `src/utils/cloudinary.ts` (`f_auto,q_auto,w_*`, `srcset`, `sizes`, LQIP) y usa `aspect-ratio` reservado + skeleton shimmer.
-- En `HeroIntro` y cualquier canvas/WebGL: limitar DPR entre `1` y `2` y limpiar `rAF`, listeners y recursos al salir de la página.
+- Limpiar `rAF`, listeners y observers al salir de la página.
 - No inventar clientes, métricas, testimonios, precios ni copy definitivo de marca: usar `TODO(jorge)`.
 
 ## 5. Reglas de código
@@ -77,7 +77,7 @@ Reglas de organización:
 ## 6. Accesibilidad, SEO y Rendimiento
 
 - Un solo `<h1>` por página; todo texto visible existe en HTML aunque JS falle.
-- Respetar `prefers-reduced-motion` en `HeroIntro`, skeleton shimmer, `GhostManager`, parallax y `lenis`.
+- Respetar `prefers-reduced-motion` en `Preloader`, skeleton shimmer, `GhostManager`, parallax y `lenis`.
 - Cada página define `<title>`, `<meta name="description">`, `canonical`, Open Graph, Twitter Card, JSON-LD y entrada automática en sitemap.
 - Mantener la meta etiqueta `google-site-verification` existente en `Layout.astro`.
 - Imagen LCP above-the-fold con `loading="eager"` y `fetchpriority="high"`; resto `loading="lazy"` y `decoding="async"`.

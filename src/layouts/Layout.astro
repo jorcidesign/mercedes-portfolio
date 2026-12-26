@@ -6,6 +6,7 @@ import HeaderGlobal from '@components/organisms/HeaderGlobal.astro';
 import NavDrawer from '@components/organisms/NavDrawer.astro';
 import Footer from '@components/organisms/Footer.astro';
 import CustomCursor from '@components/atoms/CustomCursor.astro';
+import Preloader from '@components/atoms/Preloader.astro';
 
 interface Props {
   title?: string;
@@ -61,25 +62,25 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 
     <script is:inline>
       document.documentElement.classList.add('js');
-    </script>
-    <noscript>
-      <style>
-        .o-header-global {
-          opacity: 1;
-          transform: none;
+      // Preloader: first visit of the session only, never with reduced motion.
+      try {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('ma:preloaded')) {
+          sessionStorage.setItem('ma:preloaded', '1');
+          document.documentElement.classList.add('is-preloading');
         }
-      </style>
-    </noscript>
+      } catch {}
+    </script>
 
     <slot name="jsonld" />
     <slot name="head" />
   </head>
   <body>
+    <Preloader />
     <HeaderGlobal />
     <NavDrawer />
 
     <div class="l-page">
-      <main id="swup" class="transition-fade">
+      <main id="swup">
         <slot />
       </main>
       <div class="l-footer-slot" id="layout-footer-slot">

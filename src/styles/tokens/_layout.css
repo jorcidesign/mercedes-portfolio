@@ -81,7 +81,6 @@
     /* Nivel 1: El telón de fondo */
     --z-main: 20;
     /* Nivel 2: El contenido que scrollea */
-    --z-intro: 90;
     /* Nivel 3: La pantalla de carga/intro */
     --z-navdrawer: 95;
     --z-header: 100;

@@ -100,16 +100,14 @@
 
 /*
  * :has() — soportado en todos los navegadores modernos (Chrome 105+, Safari 15.4+, FF 121+).
- * Cuando CUALQUIER elemento dentro de .o-hero-intro, .o-nav-drawer o .o-footer
+ * Cuando CUALQUIER elemento dentro de .o-nav-drawer o .o-footer
  * está siendo hovered, cambiamos los colores del cursor.
  */
-body:has(.o-hero-intro:hover) .a-custom-cursor__ring,
 body:has(.o-nav-drawer:hover) .a-custom-cursor__ring,
 body:has(.o-footer:hover) .a-custom-cursor__ring {
     border-color: rgba(255, 255, 255, 0.45);
 }
 
-body:has(.o-hero-intro:hover) .a-custom-cursor__dot,
 body:has(.o-nav-drawer:hover) .a-custom-cursor__dot,
 body:has(.o-footer:hover) .a-custom-cursor__dot {
     background-color: rgba(255, 255, 255, 0.85);
@@ -135,7 +133,6 @@ body:has(.o-footer:hover) .a-custom-cursor__dot {
     background-color: rgba(0, 0, 0, 0.9);
 }
 
-body:has(.o-hero-intro:hover) .a-custom-cursor.is-state-link .a-custom-cursor__dot,
 body:has(.o-nav-drawer:hover) .a-custom-cursor.is-state-link .a-custom-cursor__dot,
 body:has(.o-footer:hover) .a-custom-cursor.is-state-link .a-custom-cursor__dot {
     background-color: rgba(255, 255, 255, 1);
@@ -152,7 +149,6 @@ body:has(.o-footer:hover) .a-custom-cursor.is-state-link .a-custom-cursor__dot {
     border-color: rgba(0, 0, 0, 0.8);
 }
 
-body:has(.o-hero-intro:hover) .a-custom-cursor.is-state-button .a-custom-cursor__ring,
 body:has(.o-nav-drawer:hover) .a-custom-cursor.is-state-button .a-custom-cursor__ring,
 body:has(.o-footer:hover) .a-custom-cursor.is-state-button .a-custom-cursor__ring {
     border-color: rgba(255, 255, 255, 0.9);
@@ -173,7 +169,6 @@ body:has(.o-footer:hover) .a-custom-cursor.is-state-button .a-custom-cursor__rin
     border-color: rgba(0, 0, 0, 0.2);
 }
 
-body:has(.o-hero-intro:hover) .a-custom-cursor.is-state-image .a-custom-cursor__ring,
 body:has(.o-nav-drawer:hover) .a-custom-cursor.is-state-image .a-custom-cursor__ring,
 body:has(.o-footer:hover) .a-custom-cursor.is-state-image .a-custom-cursor__ring {
     border-color: rgba(255, 255, 255, 0.2);

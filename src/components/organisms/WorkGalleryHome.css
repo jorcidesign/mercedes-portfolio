@@ -11,7 +11,7 @@
     /* 🔥 LA MAGIA SEMÁNTICA: Usamos los tokens de layout en lugar de números quemados */
     padding: var(--section-y-desktop) var(--gutter-desktop);
 
-    /* Aseguramos el contraste ya que venimos del HeroCanvas que es negro */
+    /* Aseguramos el contraste ya que el bloque puede seguir a una zona oscura */
     background-color: var(--c-white);
     color: var(--c-black);
 }

@@ -1,7 +1,6 @@
 ---
 import '@styles/pages/home.css';
 import Layout from '@layouts/Layout.astro';
-import HeroIntro from '@components/organisms/HeroIntro.astro';
 import HeroMain from '@components/organisms/HeroMain.astro';
 import WorkGalleryHome from '@components/organisms/WorkGalleryHome.astro';
 import { getFeaturedWorks, getFooterData, getHeroImages, getSocials } from '@utils/content';
@@ -48,9 +47,8 @@ const structuredData = jsonLd({
 >
   <script type="application/ld+json" slot="jsonld" set:html={structuredData} />
 
-  <c-home-page class="p-home" id="page-home">
-    <HeroIntro images={heroImages} />
+  <div class="p-home" id="page-home">
     <HeroMain />
     <WorkGalleryHome works={works} />
-  </c-home-page>
+  </div>
 </Layout>

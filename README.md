@@ -12,7 +12,6 @@ El diferenciador principal del proyecto es su arquitectura **Zero-Heavy-Dependen
 |---|---|
 | **Vanilla TypeScript (ES6+)** | Lógica de aplicación con tipado estricto |
 | **CSS3 Puro** | Estilos y animaciones sin frameworks |
-| **WebGL (API nativa)** | Hero canvas inmersivo con shaders personalizados |
 | **Vite** | Build tool ultrarrápido con HMR instantáneo |
 | **Vercel** | Deploy y CDN global con `vercel.json` |
 
@@ -27,15 +26,11 @@ src/
 ├── components/
 │   ├── atoms/              # Elementos mínimos indivisibles
 │   │   ├── CustomCursor/   # Puntero personalizado con GPU acceleration
-│   │   ├── HeroCanvas/     # Canvas WebGL del Hero principal
-│   │   ├── HeroTextCanvas/ # Tipografía animada sobre canvas
 │   │   ├── ImageReveal/    # Animación de revelado de imagen
 │   │   ├── ParallaxTitle/  # Títulos con efecto parallax
-│   │   ├── SignatureDraw/  # Firma animada SVG (walkway.js)
 │   │   └── ...
 │   ├── molecules/          # Agrupación funcional de átomos
 │   └── organisms/          # Bloques complejos e interactivos
-│       ├── HeroIntro/      # Sección de entrada con WebGL
 │       ├── HeroMain/       # Hero principal de la home
 │       ├── WorkGalleryScroll/  # Galería horizontal con física de scroll
 │       ├── NavDrawer/      # Menú lateral animado
@@ -167,16 +162,6 @@ El `GhostManager` crea una capa "fantasma" de la imagen seleccionada que vuela d
 
 ---
 
-## 🎨 WebGL — Hero Inmersivo
-
-El componente `HeroCanvas` (átomo) renderiza el hero principal usando la **API WebGL nativa**, sin Three.js ni librerías intermedias. Los shaders GLSL personalizados crean efectos de distorsión y profundidad propios del universo editorial de alta costura.
-
-- Gestión de aspect ratio reactiva vía `ResizeObserver`.
-- Destrucción limpia del contexto WebGL en `onDestroy()`.
-- Detección de mobile para ajustar resolución y evitar sobre-renderizado en dispositivos de baja potencia.
-
----
-
 ## 🗄️ Gestión de Datos — Static Data Layer
 
 Toda la información del portfolio (textos, URLs de imágenes, taxonomía de proyectos, datos de servicios) vive en `src/data/` como objetos TypeScript tipados. No hay CMS ni llamadas a API externas en runtime.
@@ -260,11 +245,11 @@ mercedes-portfolio/
 │   └── (assets estáticos — fuentes, favicon)
 ├── src/
 │   ├── components/
-│   │   ├── atoms/       (CustomCursor, HeroCanvas, HeroTextCanvas, ImageReveal,
-│   │   │                 ParallaxTitle, ScrollArrow, SignatureDraw, LogoFull,
+│   │   ├── atoms/       (CustomCursor, ImageReveal,
+│   │   │                 ParallaxTitle, Preloader, SignatureMark,
 │   │   │                 LogoIsotype, WorkInfo, NavButton, NavLink, SplitMenuLink, InputField)
 │   │   ├── molecules/
-│   │   └── organisms/   (HeroIntro, HeroMain, HeroWorkDetail, WorkGalleryScroll,
+│   │   └── organisms/   (HeroMain, HeroWorkDetail, WorkGalleryScroll,
 │   │                     WorkGalleryHome, WorkGallerySection, NavDrawer,
 │   │                     HeaderGlobal, ServiceStack, Footer)
 │   ├── core/

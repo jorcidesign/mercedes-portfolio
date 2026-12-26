@@ -28,34 +28,14 @@ html[data-footer='hidden'] .l-footer-slot {
     display: none;
 }
 
-/* Transición base para Swup (la cortina real la gestiona TransitionManager) */
-.transition-fade {
-    transition: opacity var(--dur-base) cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .transition-fade {
-        transition: none;
-    }
-}
-
-/* Custom elements de página y de intro: cajas de bloque transparentes */
-c-home-page,
+/* Custom elements de página: cajas de bloque transparentes */
 c-parallax-title,
-c-hero-canvas,
-c-hero-text-canvas,
-c-signature-draw,
-c-logo-curtain,
 c-work-gallery-scroll,
 c-work-card,
 c-next-work,
 c-contact-form,
 c-service-stack {
     display: block;
-}
-
-c-hero-intro {
-    display: contents;
 }
 
 /* Heading contenedor: un único <h1> que agrupa varios títulos parallax */

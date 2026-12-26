@@ -25,13 +25,6 @@ export class HeaderGlobal extends BasePage {
       this.toggleButton?.removeEventListener('click', onToggle);
       document.removeEventListener(NAV_DRAWER_EVENT, onChange);
     });
-
-    // Home reveals the header itself once its intro has played (see HomePage).
-    if (!document.querySelector('c-home-page')) this.fadeIn();
-  }
-
-  fadeIn(): void {
-    this.header?.classList.add('is-visible');
   }
 
   private syncOpenState(open: boolean): void {

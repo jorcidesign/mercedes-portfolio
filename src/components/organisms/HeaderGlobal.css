@@ -13,20 +13,15 @@
     z-index: var(--z-header);
     /* 🔥 100 */
 
-    /* pointer-events: none deja que los clics pasen al canvas 3D 
-       en los espacios vacíos del header */
+    /* Los espacios vacíos no capturan clics; solo logo, links y botones. */
     pointer-events: none;
 
-    opacity: 0;
-    transform: translateY(-20px);
-    transition: opacity var(--dur-slow) var(--ease-out-expo),
-        transform var(--dur-slow) var(--ease-out-expo),
-        color var(--dur-base) var(--ease-in-out-quart);
+    transition: color var(--dur-base) var(--ease-in-out-quart);
 }
 
-.o-header-global.is-visible {
-    opacity: 1;
-    transform: translateY(0);
+.o-header-global a,
+.o-header-global button {
+    pointer-events: auto;
 }
 
 .o-header-global.theme-light {
@@ -47,9 +42,6 @@
 
     /* 🔥 FIX ESPACIADO: Usamos tu token exacto de 15px para móvil */
     padding-top: var(--header-burger-top-mobile);
-
-    /* Reactivamos los clics solo donde hay elementos reales */
-    pointer-events: auto;
 }
 
 /* CAPA 2 — Padding Lateral (El enmarcado Edge-to-Edge) */
